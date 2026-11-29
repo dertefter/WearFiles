@@ -1,3 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="share_label">Адправіць на разумны гадзіннік</string>
+    <string name="select_files">Выбраць файлы</string>
+    <string name="queue_empty">Чакаю пуста</string>
+    <string name="transfer_queue_title">Чарга адпраўкі файлаў</string>
 </resources>
