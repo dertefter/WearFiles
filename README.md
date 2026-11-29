@@ -34,6 +34,11 @@ Simple open-source file manager designed for Wear OS ⌚
 - [File transfer from smartphone to watch](https://github.com/dertefter/WearFiles/blob/master/FAQ.md#transferring-files-from-smartphone-to-watch)
 - [Accessing "Storage"](https://github.com/dertefter/WearFiles/blob/master/FAQ.md#storage-section)
 
+### Translations
+<p align="center">  
+<a href="https://hosted.weblate.org/engage/wearfiles/"><img src="https://hosted.weblate.org/widget/wearfiles/multi-auto.svg" alt="Translations"></a>
+</p>
+
 ### Support the project 💰:
 [https://dalink.to/dertefter](https://dalink.to/dertefter)
 
