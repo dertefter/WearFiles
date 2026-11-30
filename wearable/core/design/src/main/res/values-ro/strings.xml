@@ -5,7 +5,7 @@
     <string name="docs">Documente</string>
     <string name="files">Explorator</string>
     <string name="settings">Setări</string>
-    <string name="storage">Memorie</string>
+    <string name="storage">Stocare</string>
     <string name="pinned">Fixate</string>
     <string name="photo">Fotografii</string>
     <string name="video">Videoclipuri</string>
@@ -21,7 +21,7 @@
     <!-- video -->
     <string name="videos_title">Videoclipuri</string>
     <!-- file_list -->
-    <string name="storage_name">Memorie</string>
+    <string name="storage_name">Stocare</string>
     <string name="file_list_error">Eroare</string>
     <string name="select_all">Selectează tot</string>
     <string name="deselect_all">Deselectează</string>
@@ -78,7 +78,7 @@
     <string name="pdf_viewer_loading">Se încarcă…</string>
     <string name="pdf_viewer_error_with_message">Eroare: %1$s</string>
     <string name="pdf_viewer_invalid_pdf">PDF invalid</string>
-    <string name="pdf_viewer_could_not_open_file_descriptor">Fișierul nu a putut fi deschis</string>
+    <string name="pdf_viewer_could_not_open_file_descriptor">Nu s-a putut deschide descriptorul fișierului</string>
     <!-- app module -->
     <string name="launch_text_viewer">Deschide fișier text</string>
     <string name="launch_image_viewer">Deschide imagine</string>
