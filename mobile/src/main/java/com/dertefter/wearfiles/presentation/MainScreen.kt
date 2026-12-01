@@ -54,7 +54,7 @@ fun MainScreen(
 
     val context = LocalContext.current
     val fileSender = remember { WearableFileSender(context) }
-    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
 
     val launcher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetMultipleContents()
@@ -74,7 +74,6 @@ fun MainScreen(
                     modifier = Modifier.fillMaxWidth(),
                     title = {},
                     colors = TopAppBarDefaults.topAppBarColors(
-                        scrolledContainerColor = Color.Transparent,
                         containerColor = Color.Transparent
                     ),
                     actions = {
