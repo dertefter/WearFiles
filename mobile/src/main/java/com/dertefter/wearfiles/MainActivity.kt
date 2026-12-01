@@ -19,6 +19,8 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
+import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
 import com.dertefter.wearfiles.data.TransferRepository
 import com.dertefter.wearfiles.presentation.AboutScreen
 import com.dertefter.wearfiles.presentation.MainScreen
@@ -29,6 +31,7 @@ class MainActivity : ComponentActivity() {
 
     private val viewModel: MainViewModel by viewModels()
 
+    @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
 
         installSplashScreen()
@@ -40,6 +43,7 @@ class MainActivity : ComponentActivity() {
         handleIntent(intent)
 
         setContent {
+            val windowSizeClass = calculateWindowSizeClass(this)
             WearFilesTheme {
                 val navController = rememberNavController()
                 NavHost(
@@ -57,7 +61,8 @@ class MainActivity : ComponentActivity() {
                             selectedNodeId = TransferRepository.selectedNodeId,
                             sharedUris = viewModel.sharedUris,
                             onNodeSelected = { viewModel.onNodeSelected(it) },
-                            onMenuClick = { navController.navigate("about") }
+                            onMenuClick = { navController.navigate("about") },
+                            widthSizeClass = windowSizeClass.widthSizeClass
                         )
                     }
                     composable("about") {

@@ -10,11 +10,15 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.plus
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FabPosition
@@ -22,9 +26,12 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.VerticalDivider
+import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -41,7 +48,6 @@ import com.dertefter.wearfiles.WearableFileSender
 import com.dertefter.wearfiles.data.ConnectionStatus
 import com.dertefter.wearfiles.data.WearNode
 import com.dertefter.wearfiles.ui.theme.WearFilesTheme
-import kotlin.collections.forEach
 
 @Composable
 fun MainScreen(
@@ -49,12 +55,11 @@ fun MainScreen(
     selectedNodeId: String?,
     sharedUris: List<Uri>,
     onNodeSelected: (String) -> Unit,
-    onMenuClick: () -> Unit = {}
+    onMenuClick: () -> Unit = {},
+    widthSizeClass: WindowWidthSizeClass = WindowWidthSizeClass.Compact
 ) {
-
     val context = LocalContext.current
     val fileSender = remember { WearableFileSender(context) }
-    val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
 
     val launcher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetMultipleContents()
@@ -64,11 +69,49 @@ fun MainScreen(
         }
     }
 
+    val selectedNode = availableNodes.find { it.id == selectedNodeId }
+    val isFabVisible = selectedNode?.status == ConnectionStatus.READY
+
+    if (widthSizeClass == WindowWidthSizeClass.Compact) {
+        CompactMainScreen(
+            availableNodes = availableNodes,
+            selectedNodeId = selectedNodeId,
+            sharedUris = sharedUris,
+            onNodeSelected = onNodeSelected,
+            onMenuClick = onMenuClick,
+            isFabVisible = isFabVisible,
+            onSelectFiles = { launcher.launch("*/*") }
+        )
+    } else {
+        ExpandedMainScreen(
+            availableNodes = availableNodes,
+            selectedNodeId = selectedNodeId,
+            sharedUris = sharedUris,
+            onNodeSelected = onNodeSelected,
+            onMenuClick = onMenuClick,
+            isFabVisible = isFabVisible,
+            onSelectFiles = { launcher.launch("*/*") }
+        )
+    }
+}
+
+@Composable
+private fun CompactMainScreen(
+    availableNodes: List<WearNode>,
+    selectedNodeId: String?,
+    sharedUris: List<Uri>,
+    onNodeSelected: (String) -> Unit,
+    onMenuClick: () -> Unit,
+    isFabVisible: Boolean,
+    onSelectFiles: () -> Unit
+) {
+    val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
+
     Scaffold(
         modifier = Modifier.fillMaxSize().nestedScroll(scrollBehavior.nestedScrollConnection),
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
-            Column{
+            Column {
                 TopAppBar(
                     scrollBehavior = scrollBehavior,
                     modifier = Modifier.fillMaxWidth(),
@@ -77,9 +120,7 @@ fun MainScreen(
                         containerColor = Color.Transparent
                     ),
                     actions = {
-                        IconButton(
-                            onClick = onMenuClick
-                        ) {
+                        IconButton(onClick = onMenuClick) {
                             Icon(
                                 painter = painterResource(R.drawable.ic_menu),
                                 contentDescription = stringResource(R.string.menu_content_description)
@@ -89,49 +130,37 @@ fun MainScreen(
                 )
 
                 NodeSelectionPager(
-                    modifier = Modifier
-                        .padding(bottom = 8.dp),
+                    modifier = Modifier.padding(bottom = 8.dp),
                     nodes = availableNodes,
                     selectedNodeId = selectedNodeId,
                     onNodeSelected = onNodeSelected
                 )
             }
-
         },
         floatingActionButtonPosition = FabPosition.Center,
         bottomBar = {
-
-            val selectedNode = availableNodes.find { it.id == selectedNodeId }
-            val isFabVisible = selectedNode?.status == ConnectionStatus.READY
-
             AnimatedVisibility(
-                isFabVisible ,
+                visible = isFabVisible,
                 enter = fadeIn() + scaleIn(),
                 exit = fadeOut() + scaleOut()
             ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                ){
+                Box(modifier = Modifier.fillMaxWidth()) {
                     ExtendedFloatingActionButton(
-                        onClick = { launcher.launch("*/*") },
+                        onClick = onSelectFiles,
                         modifier = Modifier
                             .align(Alignment.Center)
                             .navigationBarsPadding()
                             .padding(vertical = 12.dp),
-                    ){
+                    ) {
                         Icon(
                             painter = painterResource(R.drawable.ic_upload),
                             contentDescription = null,
-
-                            )
+                        )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(stringResource(R.string.select_files))
                     }
                 }
-
             }
-
         },
     ) { contentPadding ->
         NotificationPermissionRequest()
@@ -142,15 +171,134 @@ fun MainScreen(
     }
 }
 
-@Preview(showBackground = true, showSystemUi = true)
 @Composable
-fun MainScreenPreview() {
+private fun ExpandedMainScreen(
+    availableNodes: List<WearNode>,
+    selectedNodeId: String?,
+    sharedUris: List<Uri>,
+    onNodeSelected: (String) -> Unit,
+    onMenuClick: () -> Unit,
+    isFabVisible: Boolean,
+    onSelectFiles: () -> Unit
+) {
+    Row(
+        modifier = Modifier.fillMaxSize()
+    ) {
+        // Left pane for Watch selection and status
+        Surface(
+            modifier = Modifier
+                .width(360.dp)
+                .fillMaxHeight(),
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+        ) {
+            Column(
+                modifier = Modifier.fillMaxSize()
+            ) {
+                TopAppBar(
+                    modifier = Modifier.fillMaxWidth(),
+                    title = {},
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = Color.Transparent
+                    ),
+                    actions = {
+                        IconButton(onClick = onMenuClick) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_menu),
+                                contentDescription = stringResource(R.string.menu_content_description)
+                            )
+                        }
+                    }
+                )
+
+
+
+                NodeSelectionPager(
+                    modifier = Modifier.padding(bottom = 8.dp),
+                    nodes = availableNodes,
+                    selectedNodeId = selectedNodeId,
+                    onNodeSelected = onNodeSelected
+                )
+            }
+        }
+
+        VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
+
+        // Right pane for Transfer Queue & Floating Action Button
+        Scaffold(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxHeight(),
+            containerColor = MaterialTheme.colorScheme.background,
+            floatingActionButtonPosition = FabPosition.End,
+            floatingActionButton = {
+                AnimatedVisibility(
+                    visible = isFabVisible,
+                    enter = fadeIn() + scaleIn(),
+                    exit = fadeOut() + scaleOut()
+                ) {
+                    ExtendedFloatingActionButton(
+                        onClick = onSelectFiles,
+                        modifier = Modifier
+                            .navigationBarsPadding()
+                            .padding(bottom = 12.dp, end = 12.dp),
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_upload),
+                            contentDescription = null,
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(stringResource(R.string.select_files))
+                    }
+                }
+            }
+        ) { contentPadding ->
+            NotificationPermissionRequest()
+            Queue(
+                contentPadding = contentPadding + PaddingValues(vertical = 12.dp),
+                initialUris = sharedUris
+            )
+        }
+    }
+}
+
+@Preview(name = "Compact (Phone / Folded)", showBackground = true, widthDp = 360, heightDp = 800)
+@Composable
+fun MainScreenCompactPreview() {
     WearFilesTheme {
         MainScreen(
             availableNodes = emptyList(),
             selectedNodeId = "1",
             sharedUris = emptyList(),
-            onNodeSelected = {}
+            onNodeSelected = {},
+            widthSizeClass = WindowWidthSizeClass.Compact
+        )
+    }
+}
+
+@Preview(name = "Medium (Foldable Unfolded / Landscape)", showBackground = true, widthDp = 700, heightDp = 600)
+@Composable
+fun MainScreenMediumPreview() {
+    WearFilesTheme {
+        MainScreen(
+            availableNodes = emptyList(),
+            selectedNodeId = "1",
+            sharedUris = emptyList(),
+            onNodeSelected = {},
+            widthSizeClass = WindowWidthSizeClass.Medium
+        )
+    }
+}
+
+@Preview(name = "Expanded (Tablet)", showBackground = true, widthDp = 1000, heightDp = 800)
+@Composable
+fun MainScreenExpandedPreview() {
+    WearFilesTheme {
+        MainScreen(
+            availableNodes = emptyList(),
+            selectedNodeId = "1",
+            sharedUris = emptyList(),
+            onNodeSelected = {},
+            widthSizeClass = WindowWidthSizeClass.Expanded
         )
     }
 }
