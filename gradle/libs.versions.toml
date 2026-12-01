@@ -86,6 +86,7 @@ material-kolor = { module = "com.materialkolor:material-kolor", version.ref = "m
 
 zoomable = { module = "net.engawapg.lib:zoomable", version.ref = "zoomable" }
 androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3", version.ref = "material3" }
+androidx-compose-material3-windowsizeclass = { group = "androidx.compose.material3", name = "material3-window-size-class", version.ref = "material3" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycleRuntimeKtx" }
 androidx-compose-bom = { module = "androidx.compose:compose-bom-alpha", version.ref = "composeBom" }
