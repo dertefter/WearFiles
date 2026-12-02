@@ -38,11 +38,14 @@
     <string name="about_telegram_chat">Telegram Chat</string>
     <string name="about_github">GitHub</string>
     <string name="about_donate">Support Me</string>
+    <string name="logs">Logs</string>
+    <string name="save_logs" translatable="false">Save logs</string>
     <string name="error_no_app_to_open_link">No app found to open link</string>
     <string name="back_content_description">Back</string>
     <string name="menu_content_description">Menu</string>
 
     <string name="google_play_services_error_title">Google Play Services warning</string>
     <string name="google_play_services_error_message">Google Play Services verification failed. File transfer to your watch might not work on your device.</string>
-    <string name="action_ok">OK</string>
+    <string name="google_play_services_error_dismiss">OK</string>
+    <string name="logs_is_empty">Nothing here</string>
 </resources>

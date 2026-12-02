@@ -58,6 +58,7 @@ fun MainScreen(
     onDismissGooglePlayServicesDialog: () -> Unit = {},
     onNodeSelected: (String) -> Unit,
     onMenuClick: () -> Unit = {},
+    onLogsClick: () -> Unit = {},
     widthSizeClass: WindowWidthSizeClass = WindowWidthSizeClass.Compact
 ) {
     if (showGooglePlayServicesDialog) {
@@ -88,6 +89,7 @@ fun MainScreen(
             onNodeSelected = onNodeSelected,
             onMenuClick = onMenuClick,
             isFabVisible = isFabVisible,
+            onLogsClick = onLogsClick,
             onSelectFiles = { launcher.launch("*/*") }
         )
     } else {
@@ -98,6 +100,7 @@ fun MainScreen(
             onNodeSelected = onNodeSelected,
             onMenuClick = onMenuClick,
             isFabVisible = isFabVisible,
+            onLogsClick = onLogsClick,
             onSelectFiles = { launcher.launch("*/*") }
         )
     }
@@ -111,7 +114,8 @@ private fun CompactMainScreen(
     onNodeSelected: (String) -> Unit,
     onMenuClick: () -> Unit,
     isFabVisible: Boolean,
-    onSelectFiles: () -> Unit
+    onSelectFiles: () -> Unit,
+    onLogsClick: () -> Unit
 ) {
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
 
@@ -128,6 +132,12 @@ private fun CompactMainScreen(
                         containerColor = Color.Transparent
                     ),
                     actions = {
+                        IconButton(onClick = onLogsClick) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_terminal),
+                                contentDescription = stringResource(R.string.logs)
+                            )
+                        }
                         IconButton(onClick = onMenuClick) {
                             Icon(
                                 painter = painterResource(R.drawable.ic_menu),
@@ -186,6 +196,7 @@ private fun ExpandedMainScreen(
     sharedUris: List<Uri>,
     onNodeSelected: (String) -> Unit,
     onMenuClick: () -> Unit,
+    onLogsClick: () -> Unit,
     isFabVisible: Boolean,
     onSelectFiles: () -> Unit
 ) {
@@ -209,6 +220,12 @@ private fun ExpandedMainScreen(
                         containerColor = Color.Transparent
                     ),
                     actions = {
+                        IconButton(onClick = onLogsClick) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_terminal),
+                                contentDescription = stringResource(R.string.logs)
+                            )
+                        }
                         IconButton(onClick = onMenuClick) {
                             Icon(
                                 painter = painterResource(R.drawable.ic_menu),

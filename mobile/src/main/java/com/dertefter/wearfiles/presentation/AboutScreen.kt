@@ -58,13 +58,19 @@ private fun openIntentSafely(context: Context, intent: Intent) {
 @Composable
 fun AboutScreen(
     modifier: Modifier = Modifier,
-    onBackClick: () -> Unit = {}
+    onBackClick: () -> Unit = {},
+    onLogsClick: () -> Unit = {}
 ) {
 
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
     val context = LocalContext.current
 
     val items = listOf(
+        AboutItem(
+            text = stringResource(R.string.logs),
+            icon = painterResource(R.drawable.ic_article),
+            onClick = onLogsClick
+        ),
         AboutItem(
             text = stringResource(R.string.about_oss_licenses),
             icon = painterResource(R.drawable.ic_article),

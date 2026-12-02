@@ -14,15 +14,16 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
+import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
 import androidx.compose.ui.Modifier
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
-import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
 import com.dertefter.wearfiles.data.TransferRepository
 import com.dertefter.wearfiles.presentation.AboutScreen
+import com.dertefter.wearfiles.presentation.LogsScreen
 import com.dertefter.wearfiles.presentation.MainScreen
 import com.dertefter.wearfiles.presentation.MainViewModel
 import com.dertefter.wearfiles.ui.theme.WearFilesTheme
@@ -45,7 +46,9 @@ class MainActivity : ComponentActivity() {
         setContent {
             val windowSizeClass = calculateWindowSizeClass(this)
             WearFilesTheme {
+
                 val navController = rememberNavController()
+
                 NavHost(
                     modifier = Modifier.background(MaterialTheme.colorScheme.background),
                     navController = navController,
@@ -73,11 +76,18 @@ class MainActivity : ComponentActivity() {
                             onDismissGooglePlayServicesDialog = { viewModel.dismissGooglePlayServicesDialog() },
                             onNodeSelected = { viewModel.onNodeSelected(it) },
                             onMenuClick = { navController.navigate("about") },
-                            widthSizeClass = windowSizeClass.widthSizeClass
+                            widthSizeClass = windowSizeClass.widthSizeClass,
+                            onLogsClick = { navController.navigate("logs") }
                         )
                     }
                     composable("about") {
                         AboutScreen(
+                            onBackClick = { navController.popBackStack() },
+                            onLogsClick = { navController.navigate("logs") }
+                        )
+                    }
+                    composable("logs") {
+                        LogsScreen(
                             onBackClick = { navController.popBackStack() }
                         )
                     }
