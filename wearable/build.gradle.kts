@@ -97,6 +97,7 @@ dependencies {
     implementation(project(":wearable:feature:text_viewer"))
     implementation(project(":wearable:feature:image_viewer"))
     implementation(project(":wearable:feature:pdf_viewer"))
+    implementation(project(":wearable:feature:video_viewer"))
 
     implementation(libs.material.kolor)
     implementation(platform(libs.androidx.compose.bom))

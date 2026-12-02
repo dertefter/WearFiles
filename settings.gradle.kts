@@ -47,5 +47,6 @@ include(":wearable:feature:image_viewer")
 include(":wearable:feature:theming")
 include(":wearable:feature:settings")
 include(":wearable:feature:pdf_viewer")
+include(":wearable:feature:video_viewer")
 
 include(":mobile")

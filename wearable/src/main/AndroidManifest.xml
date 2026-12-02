@@ -99,6 +99,24 @@
         </activity>
 
         <activity
+            android:name=".common.viewers.VideoViewerActivity"
+            android:icon="@drawable/ic_video"
+            android:label="@string/videos_title"
+            android:exported="true"
+            android:taskAffinity="">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="file" />
+                <data android:scheme="content" />
+                <data android:mimeType="video/*" />
+            </intent-filter>
+        </activity>
+
+        <activity
             android:name=".common.viewers.PdfViewerActivity"
             android:icon="@drawable/ic_docs"
             android:label="@string/launch_pdf_viewer"
