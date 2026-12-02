@@ -53,7 +53,16 @@ class MainActivity : ComponentActivity() {
                     enterTransition = { slideInHorizontally(initialOffsetX = { it }) + fadeIn() },
                     exitTransition = { slideOutHorizontally(targetOffsetX = { -it }) + fadeOut() },
                     popEnterTransition = { slideInHorizontally(initialOffsetX = { -it }) + fadeIn() },
-                    popExitTransition = { slideOutHorizontally(targetOffsetX = { it }) + fadeOut() }
+                    popExitTransition = { slideOutHorizontally(targetOffsetX = { it }) + fadeOut() },
+                    predictivePopEnterTransition = { it ->
+                        val t = if (it == 0) -1 else 1
+                        slideInHorizontally(initialOffsetX = { t*it/6 }) + fadeIn()
+                    },
+                    predictivePopExitTransition = {
+                        val t = if (it == 0) 1 else -1
+                        slideOutHorizontally(targetOffsetX = { t*it/2 }) + fadeOut()
+                    },
+
                 ) {
                     composable("main") {
                         MainScreen(
