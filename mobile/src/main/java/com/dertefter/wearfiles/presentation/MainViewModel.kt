@@ -9,8 +9,12 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.dertefter.wearfiles.WearableFileSender
 import com.dertefter.wearfiles.data.TransferRepository
+import com.google.android.gms.common.GoogleApiAvailability
+import com.google.android.gms.common.api.AvailabilityException
+import com.google.android.gms.wearable.Wearable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.tasks.await
 import kotlin.time.Duration.Companion.seconds
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
@@ -18,10 +22,36 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     var sharedUris by mutableStateOf<List<Uri>>(emptyList())
         private set
 
+    var showGooglePlayServicesDialog by mutableStateOf(false)
+        private set
+
     private val sender = WearableFileSender(application)
 
     init {
+        checkGooglePlayServices()
         monitorConnection()
+    }
+
+    private fun checkGooglePlayServices() {
+        viewModelScope.launch {
+            val context = getApplication<Application>()
+            val isAvailable = try {
+                GoogleApiAvailability.getInstance()
+                    .checkApiAvailability(Wearable.getDataClient(context)).await()
+                GoogleApiAvailability.getInstance()
+                    .checkApiAvailability(Wearable.getCapabilityClient(context)).await()
+                true
+            } catch (_: AvailabilityException) {
+                false
+            } catch (_: Exception) {
+                false
+            }
+            showGooglePlayServicesDialog = !isAvailable
+        }
+    }
+
+    fun dismissGooglePlayServicesDialog() {
+        showGooglePlayServicesDialog = false
     }
 
     private fun monitorConnection() {

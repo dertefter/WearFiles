@@ -60,6 +60,8 @@ class MainActivity : ComponentActivity() {
                             availableNodes = TransferRepository.availableNodes,
                             selectedNodeId = TransferRepository.selectedNodeId,
                             sharedUris = viewModel.sharedUris,
+                            showGooglePlayServicesDialog = viewModel.showGooglePlayServicesDialog,
+                            onDismissGooglePlayServicesDialog = { viewModel.dismissGooglePlayServicesDialog() },
                             onNodeSelected = { viewModel.onNodeSelected(it) },
                             onMenuClick = { navController.navigate("about") },
                             widthSizeClass = windowSizeClass.widthSizeClass

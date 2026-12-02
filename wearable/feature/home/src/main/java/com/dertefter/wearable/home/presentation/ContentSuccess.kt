@@ -8,6 +8,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -16,6 +18,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.content.ContextCompat
 import androidx.wear.compose.foundation.lazy.TransformingLazyColumn
 import androidx.wear.compose.foundation.lazy.rememberTransformingLazyColumnState
+import androidx.wear.compose.material3.Card
 import androidx.wear.compose.material3.EdgeButton
 import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.ListHeader
@@ -35,8 +38,12 @@ import com.dertefter.wearable.design.R
 import com.dertefter.wearable.home.model.HomeItem
 import com.dertefter.wearable.home.model.HomeItemType
 import com.dertefter.wearable.navigation.Routes
+import com.google.android.gms.common.GoogleApiAvailability
+import com.google.android.gms.common.api.AvailabilityException
+import com.google.android.gms.wearable.Wearable
 import com.google.android.horologist.compose.layout.ColumnItemType
 import com.google.android.horologist.compose.layout.rememberResponsiveColumnPadding
+import kotlinx.coroutines.tasks.await
 import java.io.File
 
 @Composable
@@ -66,6 +73,21 @@ fun ContentSuccess(
     onEvent: (Event) -> Unit,
 ) {
     NotificationPermissionRequest()
+
+    val context = LocalContext.current
+    val isGooglePlayServicesAvailable by produceState(initialValue = true, context) {
+        value = try {
+            GoogleApiAvailability.getInstance()
+                .checkApiAvailability(Wearable.getDataClient(context)).await()
+            GoogleApiAvailability.getInstance()
+                .checkApiAvailability(Wearable.getCapabilityClient(context)).await()
+            true
+        } catch (_: AvailabilityException) {
+            false
+        } catch (_: Exception) {
+            false
+        }
+    }
 
     val columnState = rememberTransformingLazyColumnState()
 
@@ -150,7 +172,6 @@ fun ContentSuccess(
                         },
                         onLongClick = {},
                         type = type
-
                     )
                 }
             }
@@ -198,6 +219,23 @@ fun ContentSuccess(
                     }
                 }
 
+            }
+
+            if (!isGooglePlayServicesAvailable) {
+                item {
+                    Card(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .transformedHeight(this, transformationSpec),
+                        transformation = SurfaceTransformation(transformationSpec),
+                        onClick = {}
+                    ) {
+                        Text(
+                            text = stringResource(R.string.google_play_services_error_message),
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                    }
+                }
             }
 
         }

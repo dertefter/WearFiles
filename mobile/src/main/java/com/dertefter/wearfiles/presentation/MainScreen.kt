@@ -54,10 +54,18 @@ fun MainScreen(
     availableNodes: List<WearNode>,
     selectedNodeId: String?,
     sharedUris: List<Uri>,
+    showGooglePlayServicesDialog: Boolean = false,
+    onDismissGooglePlayServicesDialog: () -> Unit = {},
     onNodeSelected: (String) -> Unit,
     onMenuClick: () -> Unit = {},
     widthSizeClass: WindowWidthSizeClass = WindowWidthSizeClass.Compact
 ) {
+    if (showGooglePlayServicesDialog) {
+        GooglePlayServicesDialog(
+            onDismiss = onDismissGooglePlayServicesDialog
+        )
+    }
+
     val context = LocalContext.current
     val fileSender = remember { WearableFileSender(context) }
 
