@@ -8,6 +8,7 @@ import dagger.hilt.android.HiltAndroidApp
 class WearFiles : Application() {
     override fun onCreate() {
         super.onCreate()
+        Wearable.getCapabilityClient(this).removeLocalCapability("wear_files_app")
         Wearable.getCapabilityClient(this).addLocalCapability("wear_files_app")
     }
 }
