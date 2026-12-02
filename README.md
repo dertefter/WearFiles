@@ -21,6 +21,7 @@ Simple open-source file manager designed for Wear OS ⌚
 - Clipboard: cut / copy / paste 📋
 - Pin files and folders to the main screen 📌
 - Built-in image viewer 🖼️
+- Built-in video viewer 🎥 *(Soon)*
 - Built-in PDF viewer 📄
 
 ### Screenshots
