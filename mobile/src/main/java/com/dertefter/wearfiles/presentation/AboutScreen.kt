@@ -111,9 +111,7 @@ fun AboutScreen(
         topBar = {
             TopAppBar(
                 scrollBehavior = scrollBehavior,
-                title = {
-                    Text(stringResource(R.string.mobile_app_name))
-                },
+                title = {},
                 navigationIcon = {
                     IconButton(
                         onClick = onBackClick
