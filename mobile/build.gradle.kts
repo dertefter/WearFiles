@@ -81,4 +81,6 @@ dependencies {
     implementation(libs.oss.licenses.droibit)
     implementation(libs.material.kolor)
     implementation(libs.androidx.core.splashscreen)
+    implementation(libs.androidx.datastore.preferences)
+    implementation(libs.gson)
 }

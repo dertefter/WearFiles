@@ -26,7 +26,7 @@ fun GooglePlayServicesDialog(
         },
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text(text = stringResource(R.string.action_ok))
+                Text(text = stringResource(R.string.google_play_services_error_dismiss))
             }
         }
     )
