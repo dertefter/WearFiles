@@ -9,7 +9,7 @@ object ChannelRegistry {
     private val channels = ConcurrentHashMap<String, ChannelClient.Channel>()
 
     private val cancelledIds: MutableSet<String> =
-        Collections.newSetFromMap(ConcurrentHashMap<String, Boolean>())
+        Collections.newSetFromMap(ConcurrentHashMap())
 
     fun put(transferId: String, channel: ChannelClient.Channel) {
         channels[transferId] = channel
