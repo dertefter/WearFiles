@@ -152,7 +152,9 @@ fun LogsScreen(
         ) {
             itemsIndexed(logs) { index, logEntry ->
                 SegmentedListItem(
-                    modifier = Modifier.widthIn(max = 600.dp),
+                    modifier = Modifier
+                        .animateItem()
+                        .widthIn(max = 600.dp),
                     shapes = ListItemDefaults.segmentedShapes(index = index, count = logs.count()),
                     colors = colors,
                     content = {
