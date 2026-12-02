@@ -68,7 +68,7 @@ fun AboutScreen(
     val items = listOf(
         AboutItem(
             text = stringResource(R.string.logs),
-            icon = painterResource(R.drawable.ic_article),
+            icon = painterResource(R.drawable.ic_terminal),
             onClick = onLogsClick
         ),
         AboutItem(
