@@ -19,7 +19,9 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
@@ -309,6 +311,9 @@ class FileReceiveService : Service() {
                 channelClient.close(channel).await()
                 Log.d(TAG, "Channel closed successfully")
             } catch (closeException: Exception) {
+                if (closeException is CancellationException) {
+                    currentCoroutineContext().ensureActive()
+                }
                 Log.w(TAG, "Failed to close channel: ${closeException.message}")
             }
 
