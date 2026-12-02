@@ -109,4 +109,10 @@ object Icons {
     val History: ImageVector
         @Composable get() = ImageVector.vectorResource(id = R.drawable.ic_history)
 
+    val Play: ImageVector
+        @Composable get() = ImageVector.vectorResource(id = R.drawable.ic_play)
+
+    val Pause: ImageVector
+        @Composable get() = ImageVector.vectorResource(id = R.drawable.ic_pause)
+
 }
