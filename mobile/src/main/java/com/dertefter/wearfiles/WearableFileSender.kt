@@ -5,11 +5,15 @@ import android.content.Intent
 import android.net.Uri
 import android.provider.OpenableColumns
 import android.util.Log
+import com.dertefter.wearfiles.data.AppLogger
 import com.dertefter.wearfiles.data.ConnectionStatus
 import com.dertefter.wearfiles.data.TransferRepository
 import com.dertefter.wearfiles.data.WearNode
 import com.google.android.gms.wearable.CapabilityClient
 import com.google.android.gms.wearable.Wearable
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 
 class WearableFileSender(private val context: Context) {
@@ -19,6 +23,7 @@ class WearableFileSender(private val context: Context) {
     }
 
     suspend fun checkConnection() {
+        val logger = AppLogger(context)
         try {
             Log.d(TAG, "checkConnection: Querying connected nodes and capabilities...")
             val nodeClient = Wearable.getNodeClient(context)
@@ -34,6 +39,8 @@ class WearableFileSender(private val context: Context) {
                 .getCapability("wear_files_app", CapabilityClient.FILTER_REACHABLE)
                 .await().nodes
 
+            val previousNodeIds = TransferRepository.availableNodes.map { it.id }.toSet()
+
             val newNodes = allNodes.map { node ->
                 val status = when {
                     !capabilityInfo.nodes.any { it.id == node.id } -> ConnectionStatus.APP_NOT_INSTALLED
@@ -44,22 +51,36 @@ class WearableFileSender(private val context: Context) {
                 WearNode(node.id, node.displayName, status)
             }
 
+            val addedNodes = newNodes.filter { it.id !in previousNodeIds }
+            for (node in addedNodes) {
+                logger.log("New device added: ${node.name}")
+            }
+
             TransferRepository.updateNodes(newNodes)
 
         } catch (e: Exception) {
             Log.e(TAG, "Error checking node connections: ${e.message}", e)
             TransferRepository.updateNodes(emptyList())
+            logger.log("Connection check failed: ${e.message ?: "Unknown error"}")
         }
     }
 
     fun sendFileToWear(uri: Uri) {
         val nodeId = TransferRepository.selectedNodeId
         Log.d(TAG, "sendFileToWear called for uri=$uri, selectedNodeId=$nodeId")
+        val fileName = getFileName(uri) ?: context.getString(R.string.file_default_name)
+
+        CoroutineScope(Dispatchers.IO).launch {
+            AppLogger(context).log("Initiating send file '$fileName' (uri=$uri) to node $nodeId")
+        }
+
         if (nodeId == null) {
             Log.w(TAG, "Cannot send file: selectedNodeId is null")
+            CoroutineScope(Dispatchers.IO).launch {
+                AppLogger(context).log("Failed to send file '$fileName': no target node selected")
+            }
             return
         }
-        val fileName = getFileName(uri) ?: context.getString(R.string.file_default_name)
         Log.d(TAG, "Resolved file name: '$fileName' for uri=$uri")
         val intent = Intent(context, FileTransferService::class.java).apply {
             action = "ADD_TRANSFER"
@@ -72,6 +93,9 @@ class WearableFileSender(private val context: Context) {
             Log.d(TAG, "Started FileTransferService with ADD_TRANSFER for $fileName")
         } catch (e: Exception) {
             Log.e(TAG, "Failed to start FileTransferService: ${e.message}", e)
+            CoroutineScope(Dispatchers.IO).launch {
+                AppLogger(context).log("Failed to start FileTransferService for '$fileName': ${e.message}")
+            }
         }
     }
 

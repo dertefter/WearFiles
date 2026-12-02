@@ -8,11 +8,13 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.dertefter.wearfiles.WearableFileSender
+import com.dertefter.wearfiles.data.AppLogger
 import com.dertefter.wearfiles.data.TransferRepository
 import com.google.android.gms.common.GoogleApiAvailability
 import com.google.android.gms.common.api.AvailabilityException
 import com.google.android.gms.wearable.Wearable
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 import kotlin.time.Duration.Companion.seconds
@@ -35,6 +37,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private fun checkGooglePlayServices() {
         viewModelScope.launch {
             val context = getApplication<Application>()
+            val logger = AppLogger(context)
             val isAvailable = try {
                 GoogleApiAvailability.getInstance()
                     .checkApiAvailability(Wearable.getDataClient(context)).await()
@@ -44,9 +47,15 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             } catch (_: AvailabilityException) {
                 false
             } catch (_: Exception) {
+                ensureActive()
                 false
             }
             showGooglePlayServicesDialog = !isAvailable
+            if (isAvailable) {
+                logger.log("Google Play Services check: Success")
+            } else {
+                logger.log("Google Play Services check: Failed / Unavailable")
+            }
         }
     }
 
