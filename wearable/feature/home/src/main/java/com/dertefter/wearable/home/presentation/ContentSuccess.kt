@@ -43,6 +43,7 @@ import com.google.android.gms.common.api.AvailabilityException
 import com.google.android.gms.wearable.Wearable
 import com.google.android.horologist.compose.layout.ColumnItemType
 import com.google.android.horologist.compose.layout.rememberResponsiveColumnPadding
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.tasks.await
 import java.io.File
 
@@ -85,6 +86,7 @@ fun ContentSuccess(
         } catch (_: AvailabilityException) {
             false
         } catch (_: Exception) {
+            ensureActive()
             false
         }
     }
