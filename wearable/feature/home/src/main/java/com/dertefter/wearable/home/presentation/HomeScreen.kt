@@ -27,7 +27,7 @@ fun HomeScreen(onEvent: (Event) -> Unit, uiState: UiState, menuState: MenuState)
 
     when(uiState){
         is UiState.Loading -> ContentLoadingDefaultScreen()
-        is UiState.Success -> ContentSuccess(uiState.homeItems, uiState.pinnedItems, onEvent)
+        is UiState.Success -> Content(uiState.homeItems, uiState.pinnedItems, onEvent)
         is UiState.Failed -> {}
      }
 

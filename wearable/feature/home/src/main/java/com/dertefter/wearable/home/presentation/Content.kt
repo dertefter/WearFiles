@@ -30,11 +30,12 @@ import androidx.wear.compose.material3.Text
 import androidx.wear.compose.material3.lazy.rememberTransformationSpec
 import androidx.wear.compose.material3.lazy.transformedHeight
 import com.dertefter.wearable.data.model.PinnedItem
+import com.dertefter.wearable.design.R
 import com.dertefter.wearable.design.components.common.rememberSafeRotaryScrollableBehavior
 import com.dertefter.wearable.design.components.items.FileItem
 import com.dertefter.wearable.design.components.items.FileItemType
 import com.dertefter.wearable.design.icons.Icons
-import com.dertefter.wearable.design.R
+import com.dertefter.wearable.design.theme.WearFilesTheme
 import com.dertefter.wearable.home.model.HomeItem
 import com.dertefter.wearable.home.model.HomeItemType
 import com.dertefter.wearable.navigation.Routes
@@ -68,7 +69,7 @@ private fun NotificationPermissionRequest() {
 }
 
 @Composable
-fun ContentSuccess(
+fun Content(
     homeItems: List<HomeItem>,
     pinnedItems: List<PinnedItem>,
     onEvent: (Event) -> Unit,
@@ -96,7 +97,7 @@ fun ContentSuccess(
     val transformationSpec = rememberTransformationSpec()
 
     val contentPadding = rememberResponsiveColumnPadding(
-        first = ColumnItemType.ListHeader,
+        first = ColumnItemType.ListHeader
     )
 
     ScreenScaffold(
@@ -105,7 +106,7 @@ fun ContentSuccess(
         edgeButton = {
             EdgeButton(
                 onClick = { onEvent(Event.OnNavigateTo(Routes.Settings)) }
-            ){
+            ) {
                 Icon(
                     imageVector = Icons.Settings,
                     contentDescription = "Settings"
@@ -127,7 +128,7 @@ fun ContentSuccess(
                         .fillMaxWidth()
                         .transformedHeight(this, transformationSpec),
                     transformation = SurfaceTransformation(transformationSpec)
-                ){
+                ) {
                     Text(
                         text = stringResource(R.string.home_title),
                         color = MaterialTheme.colorScheme.primary,
@@ -140,7 +141,7 @@ fun ContentSuccess(
 
                 item {
 
-                    val title = when (type1){
+                    val title = when (type1) {
                         HomeItemType.AUDIO -> stringResource(R.string.music)
                         HomeItemType.IMAGES -> stringResource(R.string.photo)
                         HomeItemType.VIDEOS -> stringResource(R.string.video)
@@ -150,7 +151,7 @@ fun ContentSuccess(
 
                     }
 
-                    val icon = when (type1){
+                    val icon = when (type1) {
                         HomeItemType.IMAGES -> Icons.Wallpaper
                         HomeItemType.VIDEOS -> Icons.Video
                         HomeItemType.AUDIO -> Icons.Music
@@ -179,14 +180,14 @@ fun ContentSuccess(
             }
 
             val validPinnedItems = pinnedItems.filter { (it.path as String?).isNullOrEmpty().not() }
-            if (validPinnedItems.isNotEmpty()){
+            if (validPinnedItems.isNotEmpty()) {
                 item {
                     ListSubHeader(
                         modifier = Modifier
                             .fillMaxWidth()
                             .transformedHeight(this, transformationSpec),
                         transformation = SurfaceTransformation(transformationSpec)
-                    ){
+                    ) {
                         Text(
                             text = stringResource(R.string.pinned),
                             color = MaterialTheme.colorScheme.secondary,
@@ -208,7 +209,7 @@ fun ContentSuccess(
                             onClick = {
                                 if (isFile) {
                                     onEvent(Event.OnFileClick(path))
-                                }  else {
+                                } else {
                                     onEvent(Event.OnDirectoryClick(path))
                                 }
                             },
@@ -247,9 +248,31 @@ fun ContentSuccess(
 }
 
 @Composable
-@Preview(device = "id:wearos_small_round", showBackground = false)
-fun ContentFailedPreview() {
-    ContentSuccess(
-        emptyList(),emptyList()
-    ) {}
+@Preview(device = "id:wearos_small_round", showBackground = true)
+@Preview(device = "id:wearos_large_round", showBackground = true)
+private fun ContentPreview() {
+    WearFilesTheme {
+        Content(
+            homeItems = listOf(
+                HomeItem(HomeItemType.IMAGES, Routes.Gallery),
+                HomeItem(HomeItemType.AUDIO, Routes.Music),
+                HomeItem(HomeItemType.VIDEOS, Routes.Video),
+                HomeItem(HomeItemType.STORAGE, Routes.FilesList(null)),
+                HomeItem(HomeItemType.SETTINGS, Routes.Settings)
+            ),
+            pinnedItems = listOf(
+                PinnedItem(
+                    name = "Documents",
+                    path = "/storage/emulated/0/Documents",
+                    isFile = false
+                ),
+                PinnedItem(
+                    name = "photo.jpg",
+                    path = "/storage/emulated/0/photo.jpg",
+                    isFile = true
+                )
+            ),
+            onEvent = {}
+        )
+    }
 }
