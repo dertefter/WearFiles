@@ -1,6 +1,7 @@
 package com.dertefter.wearable.file_list.presentation.content
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,6 +16,8 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -169,10 +172,12 @@ fun ContentSuccess(
 
     AnimatedVisibility(
         visible = selectedFilePaths.isNotEmpty(),
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier
+            .fillMaxSize(),
     ) {
         Box(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier
+                .fillMaxSize(),
             contentAlignment = Alignment.BottomCenter
         )
         {
@@ -180,7 +185,13 @@ fun ContentSuccess(
                 verticalArrangement = Arrangement.spacedBy(6.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier
+                    .background(
+                        Brush.verticalGradient(
+                            listOf(Color.Transparent, Color.Black)
+                        )
+                    )
                     .padding(
+                        top = 4.dp,
                         bottom = 12.dp,
                         start = 30.dp,
                         end = 30.dp
