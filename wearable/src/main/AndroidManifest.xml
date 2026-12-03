@@ -101,7 +101,7 @@
         <activity
             android:name=".common.viewers.VideoViewerActivity"
             android:icon="@drawable/ic_video"
-            android:label="@string/videos_title"
+            android:label="@string/launch_video_viewer"
             android:exported="true"
             android:taskAffinity="">
             <intent-filter>
