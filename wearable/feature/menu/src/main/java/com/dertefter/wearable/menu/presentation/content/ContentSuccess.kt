@@ -1,22 +1,24 @@
 package com.dertefter.wearable.menu.presentation.content
 
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.plus
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.wear.compose.foundation.lazy.TransformingLazyColumn
 import androidx.wear.compose.foundation.lazy.items
 import androidx.wear.compose.foundation.lazy.rememberTransformingLazyColumnState
 import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.lazy.rememberTransformationSpec
+import com.dertefter.wearable.design.R
 import com.dertefter.wearable.design.components.common.rememberSafeRotaryScrollableBehavior
 import com.dertefter.wearable.design.components.items.FileItem
 import com.dertefter.wearable.design.components.items.FileItemType
 import com.dertefter.wearable.design.icons.Icons
-import com.dertefter.wearable.design.R
 import com.dertefter.wearable.menu.presentation.Event
 import com.dertefter.wearable.menu.presentation.MenuAction
 import com.dertefter.wearable.menu.presentation.MenuActionType
-import com.google.android.horologist.compose.layout.ColumnItemType
 import com.google.android.horologist.compose.layout.rememberResponsiveColumnPadding
 
 @Composable
@@ -30,9 +32,7 @@ fun ContentSuccess(
 
     val transformationSpec = rememberTransformationSpec()
 
-    val contentPadding = rememberResponsiveColumnPadding(
-        first = ColumnItemType.Card,
-    )
+    val contentPadding = rememberResponsiveColumnPadding()
 
     ScreenScaffold(
         scrollState = columnState,
@@ -42,7 +42,7 @@ fun ContentSuccess(
 
         TransformingLazyColumn(
             state = columnState,
-            contentPadding = contentPadding,
+            contentPadding = contentPadding + PaddingValues(vertical = 32.dp),
             rotaryScrollableBehavior = rememberSafeRotaryScrollableBehavior(columnState)
         ) {
 
