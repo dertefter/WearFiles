@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.wear.compose.material3.FilledIconButton
@@ -23,10 +22,8 @@ import com.dertefter.wearable.design.icons.Icons
 @Composable
 fun DialogDefaultScreen(
     title: String? = null,
-    onCancel: () -> Unit,
-    onOk: () -> Unit,
-    cancelIcon: ImageVector,
-    okIcon: ImageVector
+    firstButton: @Composable () -> Unit,
+    secondButton: @Composable () -> Unit
 ){
 
     Box(
@@ -51,45 +48,41 @@ fun DialogDefaultScreen(
             }
 
             Row{
-
-                FilledIconButton(
-                    onClick = {
-                        onCancel()
-                    },
-                    modifier = Modifier.padding(4.dp)
-                ) {
-                    Icon(
-                        imageVector = cancelIcon,
-                        contentDescription = null,
-                    )
-                }
-
-                FilledTonalIconButton(
-                    onClick = {
-                        onOk()
-                    },
-                    modifier = Modifier.padding(4.dp)
-                ) {
-                    Icon(
-                        imageVector = okIcon,
-                        contentDescription = null,
-                    )
-                }
+                firstButton()
+                secondButton()
             }
 
         }
     }
-    }
+}
 
 
 @Composable
 @Preview(device = "id:wearos_small_round", showSystemUi = false, showBackground = true)
 fun DialogDefaultScreenPreview(){
     DialogDefaultScreen(
-        title = "viojvdiojv",
-        onCancel = {},
-        onOk = {},
-        cancelIcon = Icons.ArrowBack,
-        okIcon = Icons.ArrowBack
+        title = "Preview",
+        firstButton = {
+            FilledIconButton(
+                onClick = {},
+                modifier = Modifier.padding(4.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.ArrowBack,
+                    contentDescription = null,
+                )
+            }
+        },
+        secondButton = {
+            FilledTonalIconButton(
+                onClick = {},
+                modifier = Modifier.padding(4.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.ArrowBack,
+                    contentDescription = null,
+                )
+            }
+        }
     )
 }
