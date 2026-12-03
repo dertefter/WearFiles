@@ -1,8 +1,16 @@
 package com.dertefter.wearable.delete.presentation.content
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.wear.compose.material.MaterialTheme
+import androidx.wear.compose.material3.FilledIconButton
+import androidx.wear.compose.material3.FilledTonalIconButton
+import androidx.wear.compose.material3.Icon
+import androidx.wear.compose.material3.IconButtonDefaults
 import com.dertefter.wearable.design.R
 import com.dertefter.wearable.delete.presentation.Event
 import com.dertefter.wearable.design.components.basic_screens.DialogDefaultScreen
@@ -17,14 +25,36 @@ fun ContentSuccess(
 
     DialogDefaultScreen(
         title = stringResource(R.string.delete_title),
-        onCancel = {
-            onEvent(Event.OnNavigateBack)
+        firstButton = {
+            FilledTonalIconButton(
+                onClick = {
+                    onEvent(Event.OnNavigateBack)
+                },
+                modifier = Modifier.padding(4.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.ArrowBack,
+                    contentDescription = null,
+                )
+            }
         },
-        onOk = {
-            onEvent(Event.OnDelete(paths))
-        },
-        okIcon = Icons.Delete,
-        cancelIcon = Icons.ArrowBack
+        secondButton = {
+            FilledIconButton(
+                onClick = {
+                    onEvent(Event.OnDelete(paths))
+                },
+                colors =  IconButtonDefaults.filledIconButtonColors(
+                    contentColor = MaterialTheme.colors.onError,
+                    containerColor = MaterialTheme.colors.error
+                ),
+                modifier = Modifier.padding(4.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Delete,
+                    contentDescription = null,
+                )
+            }
+        }
     )
 
 }
@@ -32,9 +62,9 @@ fun ContentSuccess(
 @Composable
 @Preview(device = "id:wearos_small_round", showSystemUi = false, showBackground = true)
 fun ContentFailedPreview(){
-    WearFilesTheme() {
+    WearFilesTheme {
         ContentSuccess(
-            emptyList(),{}
-        )
+            emptyList()
+        ) {}
     }
 }
