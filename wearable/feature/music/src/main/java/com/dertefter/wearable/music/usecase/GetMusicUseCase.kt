@@ -27,7 +27,9 @@ class GetMusicUseCase @Inject constructor(
 
         val projection = arrayOf(
             MediaStore.Audio.Media._ID,
-            MediaStore.Audio.Media.DISPLAY_NAME
+            MediaStore.Audio.Media.DISPLAY_NAME,
+            MediaStore.Audio.Media.DURATION,
+            MediaStore.Audio.Media.ARTIST
         )
 
         val uri = MediaStore.Audio.Media.EXTERNAL_CONTENT_URI
@@ -52,10 +54,14 @@ class GetMusicUseCase @Inject constructor(
         cursor?.use { c ->
             val idIndex = c.getColumnIndexOrThrow(MediaStore.Audio.Media._ID)
             val nameIndex = c.getColumnIndexOrThrow(MediaStore.Audio.Media.DISPLAY_NAME)
+            val durationIndex = c.getColumnIndex(MediaStore.Audio.Media.DURATION)
+            val artistIndex = c.getColumnIndex(MediaStore.Audio.Media.ARTIST)
 
             while (c.moveToNext()) {
                 val id = c.getLong(idIndex)
                 val name = c.getString(nameIndex)
+                val duration = if (durationIndex != -1) c.getLong(durationIndex) else 0L
+                val artist = if (artistIndex != -1) c.getString(artistIndex) else null
 
                 val contentUri = ContentUris.withAppendedId(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, id)
 
@@ -64,6 +70,8 @@ class GetMusicUseCase @Inject constructor(
                         id = id,
                         uri = contentUri,
                         displayName = name,
+                        durationMs = duration,
+                        artist = artist
                     )
                 )
             }
