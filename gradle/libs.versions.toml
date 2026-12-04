@@ -34,6 +34,9 @@ hiltNavigationCompose = "1.4.0"
 # Horologist
 horologist = "0.7.15"
 
+# Media3
+media3 = "1.10.1"
+
 # Other
 kotlinxSerializationJson = "1.13.0"
 zoomable = "2.16.0"
@@ -96,6 +99,10 @@ androidx-compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-
 
 oss-licenses-droibit = { group = "io.github.droibit.oss-licenses-android", name = "ui-compose-material3", version.ref = "droibitOssLicenses" }
 oss-licenses-droibit-wear = { module = "io.github.droibit.oss-licenses-android:ui-wear-compose-material3", version.ref = "droibitOssLicenses" }
+
+# Media3
+androidx-media3-exoplayer = { module = "androidx.media3:media3-exoplayer", version.ref = "media3" }
+androidx-media3-session = { module = "androidx.media3:media3-session", version.ref = "media3" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

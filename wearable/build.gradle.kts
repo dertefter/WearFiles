@@ -116,4 +116,6 @@ dependencies {
     implementation(libs.gson)
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.oss.licenses.droibit)
+    implementation(libs.androidx.media3.exoplayer)
+    implementation(libs.androidx.media3.session)
 }
