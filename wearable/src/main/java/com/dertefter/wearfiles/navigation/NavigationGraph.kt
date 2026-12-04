@@ -9,6 +9,7 @@ import com.dertefter.wearable.video.VideoRoute
 import com.dertefter.wearable.images.GalleryRoute
 import com.dertefter.wearable.home.HomeRoute
 import com.dertefter.wearable.music.MusicRoute
+import com.dertefter.wearable.music.PlayerRoute
 import com.dertefter.wearable.navigation.Routes
 import com.dertefter.wearable.new_directory.NewDirectoryRoute
 import com.dertefter.wearable.pdf_viewer.PdfViewerRoute
@@ -48,6 +49,10 @@ fun NavigationGraph(
 
         composable<Routes.Music> {
             MusicRoute()
+        }
+
+        composable<Routes.Player> {
+            PlayerRoute()
         }
 
         composable<Routes.Video> {

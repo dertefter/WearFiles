@@ -22,6 +22,9 @@ sealed interface Routes {
     data object Music : Routes
 
     @Serializable
+    data object Player : Routes
+
+    @Serializable
     data class FilesList(
         val path: String? = null
     ) : Routes

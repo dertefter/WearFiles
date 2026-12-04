@@ -18,98 +18,113 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import androidx.wear.compose.material3.Button
 import androidx.wear.compose.material3.FilledTonalIconButton
 import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.Text
+import com.dertefter.wearable.data.model.PlaybackState
+import com.dertefter.wearable.design.R
 import com.dertefter.wearable.design.components.basic_screens.AskDefaultScreen
 import com.dertefter.wearable.design.components.basic_screens.ContentLoadingDefaultScreen
 import com.dertefter.wearable.design.icons.Icons
-import com.dertefter.wearable.design.R
+import com.dertefter.wearable.design.theme.WearFilesTheme
+import com.dertefter.wearable.music.data.MusicItem
 import com.dertefter.wearable.music.presentation.content.ContentSuccess
 import com.dertefter.wearable.music.presentation.content.PermissionDialogState
 import com.dertefter.wearable.music.presentation.content.UiState
 
 @Composable
-fun MusicScreen(onEvent: (Event) -> Unit, uiState: UiState, dialogState: PermissionDialogState) {
-
+fun MusicScreen(
+    onEvent: (Event) -> Unit,
+    uiState: UiState,
+    dialogState: PermissionDialogState,
+    playbackState: PlaybackState = PlaybackState()
+) {
     val context = LocalContext.current
     val permissionsLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
     ) { _ ->
-
         onEvent(Event.OnLoad)
     }
 
     if (dialogState == PermissionDialogState.SHOW) {
         AskDefaultScreen(
             title = stringResource(R.string.perm_title),
-            content = listOf({
-            Button(
-                modifier = Modifier.fillMaxWidth(),
-                onClick = {
-                    val permissions = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                        arrayOf(
-                            Manifest.permission.READ_MEDIA_AUDIO,
-                        )
-                    } else {
-                        arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE)
-                    }
-
-                    permissionsLauncher.launch(permissions)
-                },
-            ) {
-                Text(
-                    modifier = Modifier.fillMaxWidth(),
-                    textAlign = TextAlign.Center,
-                    text = stringResource(R.string.grant_permissions)
-                )
-            }
-        },
-            {
-                Box(
-                    modifier = Modifier.fillMaxWidth(),
-                    contentAlignment = Alignment.Center
-                ){
-                    FilledTonalIconButton(
+            content = listOf(
+                {
+                    Button(
+                        modifier = Modifier.fillMaxWidth(),
                         onClick = {
-                            val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
-                                data = Uri.fromParts("package", context.packageName, null)
-                                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                            val permissions = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                                arrayOf(Manifest.permission.READ_MEDIA_AUDIO)
+                            } else {
+                                arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE)
                             }
-                            context.startActivity(intent)
-                        }, modifier = Modifier.padding(4.dp)
+
+                            permissionsLauncher.launch(permissions)
+                        },
                     ) {
-                        Icon(
-                            imageVector = Icons.Settings,
-                            contentDescription = null,
+                        Text(
+                            modifier = Modifier.fillMaxWidth(),
+                            textAlign = TextAlign.Center,
+                            text = stringResource(R.string.grant_permissions)
                         )
+                    }
+                },
+                {
+                    Box(
+                        modifier = Modifier.fillMaxWidth(),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        FilledTonalIconButton(
+                            onClick = {
+                                val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                                    data = Uri.fromParts("package", context.packageName, null)
+                                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                }
+                                context.startActivity(intent)
+                            },
+                            modifier = Modifier.padding(4.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Settings,
+                                contentDescription = null,
+                            )
+                        }
                     }
                 }
-
-        }
-
-        ))
+            )
+        )
     } else {
         when (uiState) {
             is UiState.Loading -> ContentLoadingDefaultScreen()
             is UiState.Success -> ContentSuccess(
-                uiState.musicItems, onEvent
+                uiState.musicItems,
+                playbackState,
+                onEvent
             )
-
             is UiState.Failed -> {
             }
         }
-
     }
-
-
 }
 
-@Preview(device = "id:wearos_square")
+@Preview(device = "id:wearos_small_round", showBackground = true)
+@Preview(device = "id:wearos_large_round", showBackground = true)
 @Composable
-fun MusicScreenPrev() {
-    MusicScreen(
-        onEvent = {}, uiState = UiState.Loading, dialogState = PermissionDialogState.SHOW
-    )
+fun MusicScreenPreview() {
+    WearFilesTheme {
+        MusicScreen(
+            onEvent = {},
+            uiState = UiState.Success(
+                listOf(
+                    MusicItem(1L, "".toUri(), "Song One.mp3"),
+                    MusicItem(2L, "".toUri(), "Song Two.mp3")
+                )
+            ),
+            dialogState = PermissionDialogState.HIDE,
+            playbackState = PlaybackState()
+        )
+    }
 }
