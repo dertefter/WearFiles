@@ -115,4 +115,23 @@ object Icons {
     val Pause: ImageVector
         @Composable get() = ImageVector.vectorResource(id = R.drawable.ic_pause)
 
+    val SkipNext: ImageVector
+        @Composable get() = ImageVector.vectorResource(id = R.drawable.ic_skip_next)
+
+    val SkipPrevious: ImageVector
+        @Composable get() = ImageVector.vectorResource(id = R.drawable.ic_skip_previous)
+
+    val Shuffle: ImageVector
+        @Composable get() = ImageVector.vectorResource(id = R.drawable.ic_shuffle)
+
+    val Repeat: ImageVector
+        @Composable get() = ImageVector.vectorResource(id = R.drawable.ic_repeat)
+
+    val RepeatOnw: ImageVector
+        @Composable get() = ImageVector.vectorResource(id = R.drawable.ic_repeat_one)
+
+    val KeyboardArrowDown: ImageVector
+        @Composable get() = ImageVector.vectorResource(id = R.drawable.ic_keyboard_arrow_down)
+
+
 }
