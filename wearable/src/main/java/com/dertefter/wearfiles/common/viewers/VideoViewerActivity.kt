@@ -7,7 +7,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.wear.compose.material3.AppScaffold
 import com.dertefter.wearable.design.theme.WearFilesTheme
-import com.dertefter.wearable.image_viewer.ImageViewerRoute
 import com.dertefter.wearable.video_viewer.VideoViewerRoute
 import dagger.hilt.android.AndroidEntryPoint
 
