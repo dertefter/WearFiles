@@ -19,6 +19,15 @@
     <string name="nothing_here">Nothing here…</string>
     <!-- music -->
     <string name="music_title">Music</string>
+    <string name="playback_options">Playback options</string>
+    <string name="shuffle">Shuffle</string>
+    <string name="repeat">Repeat</string>
+    <string name="queue_count">Queue (%1$d)</string>
+    <string name="menu">Menu</string>
+    <string name="previous">Previous</string>
+    <string name="pause">Pause</string>
+    <string name="play">Play</string>
+    <string name="next">Next</string>
     <!-- video -->
     <string name="videos_title">Videos</string>
     <!-- file_list -->
@@ -93,4 +102,5 @@
     <string name="google_play_services_error_message">Google Play Services verification failed. File transfer to your watch might not work on your device.</string>
     <string name="action_ok">OK</string>
     <string name="launch_video_viewer">Play video</string>
+    <string name="launch_music_viewer">Play music</string>
 </resources>
