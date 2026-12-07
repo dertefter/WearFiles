@@ -1,3 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="select_files">Vali failid</string>
+    <string name="share_label">Saada nutikella</string>
+    <string name="transfer_queue_title">Failide edastamise järjekord</string>
+    <string name="queue_empty">Järjekord on tühi</string>
+    <string name="status_pending">Ootel</string>
+    <string name="status_sending">Saadan…</string>
+    <string name="status_success">Õnnestus</string>
+    <string name="status_error">Viga</string>
+    <string name="action_cancel">Katkesta</string>
+    <string name="action_remove">Eemalda</string>
+    <string name="notification_channel_name">Failiedastus</string>
+    <string name="notification_sending_title">Edastan faili…</string>
+    <string name="notification_success_title">Fail on saadetud</string>
+    <string name="notification_error_title">Viga edastamisel/saatmisel</string>
+    <string name="notification_preparing">Valmistun…</string>
 </resources>
