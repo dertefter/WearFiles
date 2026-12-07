@@ -34,4 +34,15 @@
     <string name="google_play_services_error_dismiss">Sobib</string>
     <string name="google_play_services_error_message">Google Play teenuste toimimise kontrollimine ei õnnestunud. Failide edastamine sinu nutikella ei pruugi antud seadme puhul toimida.</string>
     <string name="logs_is_empty">Siin pole mitte midagi</string>
+    <string name="status_waiting_watch">Ootan nutikella järgi…</string>
+    <string name="notification_error_desc">„%1$s“ faili edastamine ei õnnestunud</string>
+    <string name="file_default_name">fail</string>
+    <string name="watch_connected">Nutikell on ühendatud</string>
+    <string name="notification_channel_desc">Teavitused Wear OS-i edastatud failide kohta</string>
+    <string name="notification_sending_desc">„%1$s“ fail on edastamisel nutikella (%2$d%%)</string>
+    <string name="notification_success_desc">„%1$s“ fail on salvestatud nutikella</string>
+    <string name="notification_file_queue">Failide edastusjärjekord</string>
+    <string name="error_no_nodes">Ühtegi ühendatud sõlme pole</string>
+    <string name="error_input_stream">Sisendvoo avamine ei õnnestunud</string>
+    <string name="error_canceled">Objekt on katkestatud</string>
 </resources>
