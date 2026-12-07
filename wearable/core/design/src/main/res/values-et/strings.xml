@@ -69,4 +69,20 @@
     <string name="action_ok">Sobib</string>
     <string name="launch_video_viewer">Vaata videot</string>
     <string name="launch_music_viewer">Kuula muusikat</string>
+    <string name="pt1">Ühenda oma nutikell arvutiga ADB-liidestuse abil</string>
+    <string name="pt2">Käivita järgmine käsk:</string>
+    <string name="pt3">Käivita rakendus uuesti</string>
+    <string name="info">Vaata juhendit telefonis</string>
+    <string name="send_success">Kontrolli oma telefoni</string>
+    <string name="send_failed">Juhendite edastamine telefoni ei õnnestunud</string>
+    <string name="success">Õnnestus</string>
+    <string name="failed">Ei õnnestunud</string>
+    <string name="error_opening_settings">Pole saadaval sinu seadmes</string>
+    <string name="title">Seadistused</string>
+    <string name="theme_title">Kujundus</string>
+    <string name="default_theme">Vaikimisi</string>
+    <string name="pdf_viewer_could_not_open_file_descriptor">Failideskriptori avamine ei õnnestunud</string>
+    <string name="try_grant_permissions">Proovi lubada vajalikud õigused ilma arvutit kasutamata</string>
+    <string name="permission_alert">Wear OS-i platvormi piirangute tõttu ei saa rakendus anda luba failidele juurdepääsuks. Peaksid seda tegema käsitsi:</string>
+    <string name="files">Failihaldur</string>
 </resources>
