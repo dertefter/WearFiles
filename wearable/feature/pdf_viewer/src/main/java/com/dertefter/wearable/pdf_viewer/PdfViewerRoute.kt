@@ -26,8 +26,10 @@ import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.ScrollIndicator
 import androidx.wear.compose.material3.Text
+import androidx.wear.compose.ui.tooling.preview.WearPreviewDevices
 import com.dertefter.wearable.design.components.common.rememberSafeRotaryScrollableBehavior
 import com.dertefter.wearable.design.R
+import com.dertefter.wearable.design.theme.WearFilesTheme
 import com.google.android.horologist.compose.layout.ColumnItemType
 import com.google.android.horologist.compose.layout.rememberResponsiveColumnPadding
 import kotlinx.coroutines.Dispatchers
@@ -140,4 +142,12 @@ fun PdfViewerRoute(
         }
     }
 
+}
+
+@WearPreviewDevices
+@Composable
+private fun PdfViewerRoutePreview() {
+    WearFilesTheme {
+        PdfViewerRoute(uriString = "content://media/external/file/1000")
+    }
 }
