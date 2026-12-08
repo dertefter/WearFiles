@@ -3,7 +3,7 @@
     <!-- home -->
     <string name="music">Muzică</string>
     <string name="docs">Documente</string>
-    <string name="files">Explorator</string>
+    <string name="files">Manager fișiere</string>
     <string name="settings">Setări</string>
     <string name="storage">Stocare</string>
     <string name="pinned">Fixate</string>
@@ -13,7 +13,7 @@
     <!-- images -->
     <string name="error">Eroare</string>
     <string name="grant_permissions">Acordă permisiuni</string>
-    <string name="perm_title">Pentru acest ecran sunt necesare permisiuni</string>
+    <string name="perm_title">Sunt necesare permisiuni pentru accesarea acestui ecran</string>
     <string name="images_title">Imagini</string>
     <string name="nothing_here">Nimic aici…</string>
     <!-- music -->
@@ -44,7 +44,7 @@
     <string name="rename_title">Redenumește</string>
     <string name="rename_name">Nume</string>
     <!-- new_directory -->
-    <string name="new_dir_failed">Eșuat</string>
+    <string name="new_dir_failed">Crearea a eșuat</string>
     <string name="new_dir_name">Numele folderului</string>
     <!-- onboarding -->
     <string name="permission_required">Este necesară permisiunea de acces la fișiere</string>
@@ -57,7 +57,7 @@
     <string name="info">Vezi instrucțiunile pe telefon</string>
     <string name="send_success">Verifică telefonul</string>
     <string name="send_failed">Instrucțiunile nu au putut fi trimise pe telefon</string>
-    <string name="success">Reușit</string>
+    <string name="success">Succes</string>
     <string name="failed">Eșuat</string>
     <string name="try_grant_permissions">Încearcă să acorzi permisiunile fără PC</string>
     <string name="error_opening_settings">Indisponibil pe acest dispozitiv</string>
@@ -92,12 +92,12 @@
     <string name="playback_options">Opțiuni de redare</string>
     <string name="shuffle">Amestecă</string>
     <string name="repeat">Repetă</string>
-    <string name="queue_count">Adaugă la coadă (%1$d)</string>
+    <string name="queue_count">Coadă (%1$d)</string>
     <string name="menu">Meniu</string>
-    <string name="previous">Anterioara</string>
+    <string name="previous">Anterior</string>
     <string name="pause">Pauză</string>
     <string name="play">Redă</string>
-    <string name="next">Următoarea</string>
+    <string name="next">Următor</string>
     <string name="action_ok">OK</string>
     <string name="launch_video_viewer">Redă videoclipul</string>
 </resources>
