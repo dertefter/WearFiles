@@ -79,7 +79,7 @@
     <string name="send_git_failed">Не удалось отправить ссылку на телефон</string>
     <!-- theming -->
     <string name="theme_title">Тема</string>
-    <string name="default_theme">По умлочанию</string>
+    <string name="default_theme">По умолчанию</string>
     <!-- text_viewer -->
     <string name="empty">Пустой файл</string>
     <!-- pdf_viewer -->
@@ -89,7 +89,7 @@
     <string name="pdf_viewer_invalid_pdf">Некорректный PDF</string>
     <string name="pdf_viewer_could_not_open_file_descriptor">Не удалось открыть файл</string>
     <!-- app module -->
-    <string name="launch_text_viewer">Открыть текстовой файл</string>
+    <string name="launch_text_viewer">Открыть текстовый файл</string>
     <string name="launch_image_viewer">Открыть картинку</string>
     <string name="launch_pdf_viewer">Открыть PDF файл</string>
     <string name="error_no_app">Нет приложения для открытия файла</string>
