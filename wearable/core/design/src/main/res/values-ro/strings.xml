@@ -88,4 +88,16 @@
     <string name="notification_receiving_title">Se primește fișierul</string>
     <string name="notification_receiving_desc">%1$s (%2$d%%)</string>
     <string name="launch_music_viewer">Redare muzică</string>
+    <string name="google_play_services_error_message">Verificarea Serviciilor Google Play a eșuat. Transferul fișierelor către ceasul tău s-ar putea să nu funcționeze pe dispozitivul tău.</string>
+    <string name="playback_options">Opțiuni de redare</string>
+    <string name="shuffle">Amestecă</string>
+    <string name="repeat">Repetă</string>
+    <string name="queue_count">Adaugă la coadă (%1$d)</string>
+    <string name="menu">Meniu</string>
+    <string name="previous">Anterioara</string>
+    <string name="pause">Pauză</string>
+    <string name="play">Redă</string>
+    <string name="next">Următoarea</string>
+    <string name="action_ok">OK</string>
+    <string name="launch_video_viewer">Redă videoclipul</string>
 </resources>

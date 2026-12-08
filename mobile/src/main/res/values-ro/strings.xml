@@ -40,4 +40,9 @@
     <string name="error_no_app_to_open_link">Nu există nicio aplicație pentru a deschide linkul</string>
     <string name="back_content_description">Înapoi</string>
     <string name="menu_content_description">Meniu</string>
+    <string name="logs">Jurnale</string>
+    <string name="google_play_services_error_title">Avertisment Servicii Google Play</string>
+    <string name="google_play_services_error_message">Verificarea Serviciilor Google Play a eșuat. Transferul fișierelor către ceasul tău s-ar putea să nu funcționeze pe dispozitivul tău.</string>
+    <string name="google_play_services_error_dismiss">OK</string>
+    <string name="logs_is_empty">Nimic aici</string>
 </resources>
