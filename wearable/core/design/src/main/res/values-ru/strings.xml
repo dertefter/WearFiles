@@ -53,7 +53,7 @@
     <string name="rename_title">Переименовать</string>
     <string name="rename_name">Название</string>
     <!-- new_directory -->
-    <string name="new_dir_failed">Ошибка</string>
+    <string name="new_dir_failed">Ошибка создания папки</string>
     <string name="new_dir_name">Имя папки</string>
     <!-- onboarding -->
     <string name="permission_required">Необходимо разрешение на доступ к файлам</string>
@@ -94,7 +94,7 @@
     <string name="launch_pdf_viewer">Открыть PDF файл</string>
     <string name="error_no_app">Нет приложения для открытия файла</string>
     <string name="notification_channel_name">Передача файлов</string>
-    <string name="notification_receiving_title">Получение файла</string>
+    <string name="notification_receiving_title">Получение файла…</string>
     <string name="notification_receiving_desc">%1$s (%2$d%%)</string>
     <string name="google_play_services_error_message">Не удалось выполнить проверку сервисов Google Play. Передача файлов на часы может не работать на вашем устройстве.</string>
     <string name="action_ok">Ок</string>
