@@ -1,88 +1,103 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="notification_channel_name">Failiedastus</string>
-    <string name="google_play_services_error_message">Google Play teenuste toimimise kontrollimine ei õnnestunud. Failide edastamine sinu nutikella ei pruugi antud seadme puhul toimida.</string>
+    <!-- home -->
+    <string name="photo">Fotod</string>
     <string name="music">Muusika</string>
     <string name="docs">Dokumendid</string>
-    <string name="settings">Seadistused</string>
-    <string name="storage">Andmeruum</string>
-    <string name="pinned">Esiletõstetud</string>
-    <string name="photo">Fotod</string>
+    <string name="files">Failihaldur</string>
+    <string name="settings">Sätted</string>
+    <string name="storage">Seadme mälu</string>
+    <string name="pinned">Kinnitatud</string>
     <string name="video">Videod</string>
     <string name="received">Vastuvõetud</string>
+    <!-- images -->
     <string name="error">Viga</string>
-    <string name="grant_permissions">Luba vajalikud õigused</string>
-    <string name="perm_title">See vaate kasutamiseks on vajalikud õigused</string>
+    <string name="grant_permissions">Anna õigused</string>
+    <string name="perm_title">Selle vaate kasutamiseks on vaja õigusi</string>
     <string name="images_title">Pildid</string>
     <string name="nothing_here">Siin pole mitte midagi…</string>
+    <!-- music -->
     <string name="music_title">Muusika</string>
+    <!-- video -->
     <string name="playback_options">Taasesituse valikud</string>
     <string name="shuffle">Sega</string>
     <string name="repeat">Korda</string>
     <string name="queue_count">Esitusjärjekord (%1$d)</string>
     <string name="menu">Menüü</string>
     <string name="previous">Eelmine</string>
-    <string name="pause">Peata</string>
+    <string name="pause">Paus</string>
     <string name="play">Esita</string>
     <string name="next">Järgmine</string>
     <string name="videos_title">Videod</string>
-    <string name="storage_name">Andmeruum</string>
+    <!-- file_list -->
+    <string name="storage_name">Seadme mälu</string>
     <string name="file_list_error">Viga</string>
     <string name="select_all">Vali kõik</string>
-    <string name="deselect_all">Eemalda valik</string>
-    <string name="rename">Muuda nime</string>
+    <string name="deselect_all">Tühista valik</string>
+    <!-- menu -->
+    <string name="rename">Nimeta ümber</string>
     <string name="delete">Kustuta</string>
     <string name="new_dir">Uus kaust</string>
-    <string name="pin">Tõsta avalehel esile</string>
-    <string name="unpin">Lõpeta avalehel esiletõstmine</string>
-    <string name="paste">Aseta siia</string>
+    <string name="pin">Kinnita avalehele</string>
+    <string name="unpin">Eemalda avalehelt</string>
+    <string name="paste">Kleebi siia</string>
     <string name="cut">Lõika</string>
     <string name="copy">Kopeeri</string>
-    <string name="cancel_paste">Tühjenda lõikelaud</string>
+    <string name="cancel_paste">Tühista kleebimine</string>
     <string name="wait">Palun oota…</string>
+    <!-- delete -->
     <string name="delete_failed">Kustutamine ei õnnestunud</string>
-    <string name="delete_title">Kas tõesti?</string>
+    <string name="delete_title">Kas oled kindel?</string>
+    <!-- rename -->
     <string name="rename_failed">Nime muutmine ei õnnestunud</string>
-    <string name="rename_title">Muuda nime</string>
+    <string name="rename_title">Nimeta ümber</string>
     <string name="rename_name">Nimi</string>
-    <string name="new_dir_failed">Ebaõnnestunud</string>
+    <!-- new_directory -->
+    <string name="new_dir_failed">Ebaõnnestus</string>
     <string name="new_dir_name">Kausta nimi</string>
+    <!-- onboarding -->
     <string name="permission_required">Vajalik on ligipääs failidele</string>
-    <string name="grant_permission">Luba vajalik õigus</string>
+    <string name="grant_permission">Anna luba</string>
     <string name="having_trouble">Kas ei toimi?</string>
-    <string name="about">Rakenduse teave</string>
-    <string name="theming">Kujundus</string>
-    <string name="licences">Avatud lähtekoodiga litsentsid</string>
-    <string name="sys_settings">Süsteemi seadistusid</string>
-    <string name="send_git_failed">Sinu telefoni edastamine ei õnnestunud</string>
-    <string name="empty">Tühi fail</string>
-    <string name="pdf_viewer_empty">Tühi fail</string>
-    <string name="pdf_viewer_loading">Laadin…</string>
-    <string name="pdf_viewer_error_with_message">Viga: %1$s</string>
-    <string name="pdf_viewer_invalid_pdf">Vigane PDF-fail</string>
-    <string name="launch_text_viewer">Ava tekstifail</string>
-    <string name="launch_image_viewer">Ava pilt</string>
-    <string name="launch_pdf_viewer">Ava PDF-fail</string>
-    <string name="error_no_app">Faili avamiseks ei leidu rakendust</string>
-    <string name="notification_receiving_title">Võtan faili vastu</string>
-    <string name="notification_receiving_desc">%1$s (%2$d%%)</string>
-    <string name="action_ok">Sobib</string>
-    <string name="launch_video_viewer">Vaata videot</string>
-    <string name="launch_music_viewer">Kuula muusikat</string>
-    <string name="pt1">Ühenda oma nutikell arvutiga ADB-liidestuse abil</string>
+    <string name="permission_alert">Wear OS-i piirangute tõttu ei saa rakendus anda luba failidele juurdepääsuks. Seda tuleb teha käsitsi:</string>
+    <string name="pt1">Ühenda nutikell arvutiga ADB kaudu</string>
     <string name="pt2">Käivita järgmine käsk:</string>
     <string name="pt3">Käivita rakendus uuesti</string>
     <string name="info">Vaata juhendit telefonis</string>
     <string name="send_success">Kontrolli oma telefoni</string>
     <string name="send_failed">Juhendite edastamine telefoni ei õnnestunud</string>
     <string name="success">Õnnestus</string>
-    <string name="failed">Ei õnnestunud</string>
-    <string name="error_opening_settings">Pole saadaval sinu seadmes</string>
-    <string name="title">Seadistused</string>
-    <string name="theme_title">Kujundus</string>
-    <string name="default_theme">Vaikimisi</string>
-    <string name="pdf_viewer_could_not_open_file_descriptor">Failideskriptori avamine ei õnnestunud</string>
+    <string name="failed">Ebaõnnestus</string>
     <string name="try_grant_permissions">Proovi lubada vajalikud õigused ilma arvutit kasutamata</string>
-    <string name="permission_alert">Wear OS-i platvormi piirangute tõttu ei saa rakendus anda luba failidele juurdepääsuks. Peaksid seda tegema käsitsi:</string>
-    <string name="files">Failihaldur</string>
+    <string name="error_opening_settings">Pole saadaval sinu seadmes</string>
+    <!-- settings -->
+    <string name="title">Sätted</string>
+    <string name="about">Teave</string>
+    <string name="theming">Teema</string>
+    <string name="licences">Avatud lähtekoodiga litsentsid</string>
+    <string name="sys_settings">Süsteemi sätted</string>
+    <string name="send_git_failed">Telefoni edastamine ei õnnestunud</string>
+    <!-- theming -->
+    <string name="theme_title">Teema</string>
+    <string name="default_theme">Vaikimisi</string>
+    <!-- text_viewer -->
+    <string name="empty">Tühi fail</string>
+    <!-- pdf_viewer -->
+    <string name="pdf_viewer_empty">Tühi fail</string>
+    <string name="pdf_viewer_loading">Laadimine…</string>
+    <string name="pdf_viewer_error_with_message">Viga: %1$s</string>
+    <string name="pdf_viewer_invalid_pdf">Vigane PDF-fail</string>
+    <string name="pdf_viewer_could_not_open_file_descriptor">Failideskriptori avamine ei õnnestunud</string>
+    <!-- app module -->
+    <string name="launch_text_viewer">Ava tekstifail</string>
+    <string name="launch_image_viewer">Ava pilt</string>
+    <string name="launch_pdf_viewer">Ava PDF-fail</string>
+    <string name="error_no_app">Faili avamiseks ei leitud rakendust</string>
+    <string name="notification_channel_name">Failiedastus</string>
+    <string name="notification_receiving_title">Faili vastuvõtmine…</string>
+    <string name="notification_receiving_desc">%1$s (%2$d%%)</string>
+    <string name="google_play_services_error_message">Google Play teenuste kontrollimine ei õnnestunud. Failide edastamine nutikellale ei pruugi selles seadmes toimida.</string>
+    <string name="action_ok">OK</string>
+    <string name="launch_video_viewer">Esita video</string>
+    <string name="launch_music_viewer">Esita muusika</string>
 </resources>
