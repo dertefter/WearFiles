@@ -150,6 +150,7 @@ fun PdfViewerRoute(
     }
 
     ScreenScaffold(
+        scrollState = columnState,
         scrollIndicator = {
             if (zoomedPageIndex == null) {
                 ScrollIndicator(state = columnState)
@@ -311,7 +312,7 @@ fun PdfPageCircleThumb(
         contentAlignment = Alignment.Center
     ) {
         if (bitmap != null) {
-            Image(
+            Image (
                 bitmap = bitmap!!,
                 contentDescription = "Page ${pageIndex + 1}",
                 contentScale = ContentScale.Crop,
