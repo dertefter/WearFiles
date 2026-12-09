@@ -1,5 +1,6 @@
 
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -19,13 +20,87 @@ DESCRIPTIONS_DIR = PROJECT_DIR / "publishing" / "full_description"
 MAX_DESCRIPTION_LENGTH = 4000
 
 
+# Weblate language code -> Google Play language code.
+# Codes not listed here can be used directly if supported by Google Play.
+LANGUAGE_MAPPING = {
+    "en": "en-US",
+    "az": "az-AZ",
+    "hy": "hy-AM",
+    "eu": "eu-ES",
+    "bn": "bn-BD",
+    "my": "my-MM",
+    "hu": "hu-HU",
+    "da": "da-DK",
+    "is": "is-IS",
+    "es": "es-ES",
+    "it": "it-IT",
+    "kn": "kn-IN",
+    "ky": "ky-KG",
+    "km": "km-KH",
+    "lo": "lo-LA",
+    "mk": "mk-MK",
+    "ml": "ml-IN",
+    "mr": "mr-IN",
+    "mn": "mn-MN",
+    "ne": "ne-NP",
+    "nl": "nl-NL",
+    "no": "no-NO",
+    "pl": "pl-PL",
+    "ru": "ru-RU",
+    "si": "si-LK",
+    "ta": "ta-IN",
+    "te": "te-IN",
+    "tr": "tr-TR",
+    "hi": "hi-IN",
+    "cs": "cs-CZ",
+    "sv": "sv-SE",
+    "ja": "ja-JP",
+    "fr": "fr-FR",
+    "de": "de-DE",
+    "he": "iw-IL",
+}
+
+
+# Supported Google Play language codes from your list.
+GOOGLE_PLAY_LANGUAGES = {
+    "en-US", "az-AZ", "sq", "am", "en-AU", "en-GB",
+    "en-CA", "en-IN", "en-SG", "en-ZA", "ar", "hy-AM",
+    "af", "eu-ES", "be", "bn-BD", "my-MM", "bg",
+    "hu-HU", "vi", "gl-ES", "el-GR", "ka-GE", "gu",
+    "da-DK", "zu", "iw-IL", "id", "is-IS", "es-ES",
+    "es-419", "es-US", "it-IT", "kk", "kn-IN", "ca",
+    "ky-KG", "zh-HK", "zh-TW", "zh-CN", "ko-KR",
+    "km-KH", "lo-LA", "lv", "lt", "mk-MK", "ms-MY",
+    "ms", "ml-IN", "mr-IN", "mn-MN", "ne-NP",
+    "nl-NL", "no-NO", "pa", "fa", "fa-AE", "fa-AF",
+    "fa-IR", "pl-PL", "pt-BR", "pt-PT", "rm", "ro",
+    "ru-RU", "sr", "si-LK", "sk", "sl", "sw", "th",
+    "ta-IN", "te-IN", "tr-TR", "uk", "ur", "fil",
+    "fi-FI", "fr-CA", "fr-FR", "hi-IN", "hr", "cs-CZ",
+    "sv-SE", "et", "ja-JP",
+}
+
+
+def get_google_play_language(language):
+    language = LANGUAGE_MAPPING.get(language, language)
+
+    if language not in GOOGLE_PLAY_LANGUAGES:
+        raise ValueError(
+            f"Unsupported Google Play language: {language}"
+        )
+
+    return language
+
+
 def load_descriptions():
     descriptions = {}
 
     files = sorted(DESCRIPTIONS_DIR.glob("full_description*.txt"))
 
     if not files:
-        raise RuntimeError(f"No description files found in {DESCRIPTIONS_DIR}")
+        raise RuntimeError(
+            f"No description files found in {DESCRIPTIONS_DIR}"
+        )
 
     for file in files:
         if file.name == "full_description.txt":
@@ -41,8 +116,12 @@ def load_descriptions():
 
             language = match.group(1)
 
-        if language in descriptions:
-            raise ValueError(f"Duplicate language: {language}")
+        google_language = get_google_play_language(language)
+
+        if google_language in descriptions:
+            raise ValueError(
+                f"Duplicate Google Play language: {google_language}"
+            )
 
         description = file.read_text(encoding="utf-8").strip()
 
@@ -55,14 +134,14 @@ def load_descriptions():
                 f"Maximum allowed: {MAX_DESCRIPTION_LENGTH}"
             )
 
-        descriptions[language] = description
+        descriptions[google_language] = description
 
     return descriptions
 
 
 def create_service():
     credentials_json = json.loads(
-        __import__("os").environ["PLAY_SERVICE_ACCOUNT_KEY"]
+        os.environ["PLAY_SERVICE_ACCOUNT_KEY"]
     )
 
     credentials = Credentials.from_service_account_info(
@@ -92,21 +171,44 @@ def publish_descriptions(service, descriptions):
 
         print(f"Created Google Play edit: {edit_id}")
 
-        # Update only fullDescription, preserving other listing fields.
+        # Get existing localized listings.
+        listings = service.edits().listings().list(
+            packageName=PACKAGE_NAME,
+            editId=edit_id
+        ).execute()
+
+        existing_languages = {
+            listing["language"]
+            for listing in listings.get("listings", [])
+        }
+
+        # Update existing listings or create new ones.
         for language, description in descriptions.items():
-            service.edits().listings().update(
-                packageName=PACKAGE_NAME,
-                editId=edit_id,
-                language=language,
-                body={
-                    "language": language,
-                    "fullDescription": description
-                }
-            ).execute()
+            body = {
+                "language": language,
+                "fullDescription": description
+            }
 
-            print(f"Updated description: {language}")
+            if language in existing_languages:
+                service.edits().listings().patch(
+                    packageName=PACKAGE_NAME,
+                    editId=edit_id,
+                    language=language,
+                    body=body
+                ).execute()
 
-        # Validate all changes before committing.
+                print(f"Updated description: {language}")
+
+            else:
+                service.edits().listings().insert(
+                    packageName=PACKAGE_NAME,
+                    editId=edit_id,
+                    body=body
+                ).execute()
+
+                print(f"Created description: {language}")
+
+        # Validate all changes.
         service.edits().validate(
             packageName=PACKAGE_NAME,
             editId=edit_id
@@ -130,9 +232,14 @@ def publish_descriptions(service, descriptions):
                     packageName=PACKAGE_NAME,
                     editId=edit_id
                 ).execute()
+
                 print("Uncommitted edit discarded.")
+
             except Exception as cleanup_error:
-                print(f"Warning: could not discard edit: {cleanup_error}")
+                print(
+                    f"Warning: could not discard edit: "
+                    f"{cleanup_error}"
+                )
 
         raise
 
@@ -146,7 +253,9 @@ def main():
     print(f"\nFound {len(descriptions)} descriptions:")
 
     for language, description in descriptions.items():
-        print(f"  {language}: {len(description)} characters")
+        print(
+            f"  {language}: {len(description)} characters"
+        )
 
     print("\nConnecting to Google Play Developer API...")
 
@@ -158,9 +267,14 @@ def main():
 if __name__ == "__main__":
     try:
         main()
+
     except HttpError as error:
-        print(f"Google Play API error: {error}", file=sys.stderr)
+        print(
+            f"Google Play API error: {error}",
+            file=sys.stderr
+        )
         sys.exit(1)
+
     except Exception as error:
         print(f"Error: {error}", file=sys.stderr)
         sys.exit(1)
