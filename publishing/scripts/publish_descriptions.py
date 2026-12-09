@@ -201,27 +201,37 @@ def publish_descriptions(service, listings_data):
         print(f"Created Google Play edit: {edit_id}")
 
         # Get existing localized listings.
-        existing_listings = service.edits().listings().list(
+        existing_listings_raw = service.edits().listings().list(
             packageName=PACKAGE_NAME,
             editId=edit_id
-        ).execute()
+        ).execute().get("listings", [])
 
-        existing_languages = {
-            listing["language"]
-            for listing in existing_listings.get("listings", [])
+        existing_listings = {
+            listing["language"]: listing
+            for listing in existing_listings_raw
         }
+
+        # Find default title from existing listings.
+        default_title = "WearFiles"
+        if "en-US" in existing_listings and existing_listings["en-US"].get("title"):
+            default_title = existing_listings["en-US"]["title"]
+        elif existing_listings_raw:
+            for listing in existing_listings_raw:
+                if listing.get("title"):
+                    default_title = listing["title"]
+                    break
 
         # Update existing listings or create new ones.
         for language, data in listings_data.items():
-            body = {
-                "language": language
-            }
-            if data["full"]:
-                body["fullDescription"] = data["full"]
-            if data["short"]:
-                body["shortDescription"] = data["short"]
+            if language in existing_listings:
+                body = {
+                    "language": language
+                }
+                if data["full"]:
+                    body["fullDescription"] = data["full"]
+                if data["short"]:
+                    body["shortDescription"] = data["short"]
 
-            if language in existing_languages:
                 service.edits().listings().patch(
                     packageName=PACKAGE_NAME,
                     editId=edit_id,
@@ -232,7 +242,14 @@ def publish_descriptions(service, listings_data):
                 print(f"Updated description: {language}")
 
             else:
-                service.edits().listings().patch(
+                body = {
+                    "language": language,
+                    "title": default_title,
+                    "fullDescription": data["full"] or "",
+                    "shortDescription": data["short"] or ""
+                }
+
+                service.edits().listings().update(
                     packageName=PACKAGE_NAME,
                     editId=edit_id,
                     language=language,
