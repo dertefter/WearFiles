@@ -1,0 +1,1 @@
+Open-source menedżer plików dla Wear OS: przesyłanie telefon→zegarek
