@@ -94,11 +94,12 @@ def publish_descriptions(service, descriptions):
 
         # Update only fullDescription, preserving other listing fields.
         for language, description in descriptions.items():
-            service.edits().listings().patch(
+            service.edits().listings().update(
                 packageName=PACKAGE_NAME,
                 editId=edit_id,
                 language=language,
                 body={
+                    "language": language,
                     "fullDescription": description
                 }
             ).execute()
