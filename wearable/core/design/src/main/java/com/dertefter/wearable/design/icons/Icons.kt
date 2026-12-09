@@ -8,6 +8,8 @@ import com.dertefter.wearable.design.R
 @Suppress("unused")
 object Icons {
 
+    val ZoomOutMap: ImageVector
+        @Composable get() = ImageVector.vectorResource(id = R.drawable.ic_zoom_out_map)
     val Close: ImageVector
         @Composable get() = ImageVector.vectorResource(id = R.drawable.ic_close)
     val Watch: ImageVector
