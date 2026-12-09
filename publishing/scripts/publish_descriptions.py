@@ -1,4 +1,3 @@
-
 import json
 import os
 import re
@@ -15,9 +14,11 @@ SCOPES = ["https://www.googleapis.com/auth/androidpublisher"]
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 PROJECT_DIR = SCRIPT_DIR.parents[1]
-DESCRIPTIONS_DIR = PROJECT_DIR / "publishing" / "full_description"
+FULL_DESCRIPTIONS_DIR = PROJECT_DIR / "publishing" / "full_description"
+SHORT_DESCRIPTIONS_DIR = PROJECT_DIR / "publishing" / "short_description"
 
-MAX_DESCRIPTION_LENGTH = 4000
+MAX_FULL_DESCRIPTION_LENGTH = 4000
+MAX_SHORT_DESCRIPTION_LENGTH = 80
 
 
 # Weblate language code -> Google Play language code.
@@ -92,22 +93,20 @@ def get_google_play_language(language):
     return language
 
 
-def load_descriptions():
+def load_descriptions_from_dir(directory, prefix, max_length):
     descriptions = {}
 
-    files = sorted(DESCRIPTIONS_DIR.glob("full_description*.txt"))
+    if not directory.exists():
+        return descriptions
 
-    if not files:
-        raise RuntimeError(
-            f"No description files found in {DESCRIPTIONS_DIR}"
-        )
+    files = sorted(directory.glob(f"{prefix}*.txt"))
 
     for file in files:
-        if file.name == "full_description.txt":
+        if file.name == f"{prefix}.txt":
             language = "en-US"
         else:
             match = re.fullmatch(
-                r"full_description-([a-zA-Z0-9-]+)\.txt",
+                rf"{prefix}-([a-zA-Z0-9-]+)\.txt",
                 file.name
             )
 
@@ -120,23 +119,53 @@ def load_descriptions():
 
         if google_language in descriptions:
             raise ValueError(
-                f"Duplicate Google Play language: {google_language}"
+                f"Duplicate Google Play language in {directory.name}: {google_language}"
             )
 
-        description = file.read_text(encoding="utf-8").strip()
+        content = file.read_text(encoding="utf-8").strip()
 
-        if not description:
-            raise ValueError(f"Description is empty: {file.name}")
+        if not content:
+            raise ValueError(f"File is empty: {file.name}")
 
-        if len(description) > MAX_DESCRIPTION_LENGTH:
+        if len(content) > max_length:
             raise ValueError(
-                f"{file.name}: {len(description)} characters. "
-                f"Maximum allowed: {MAX_DESCRIPTION_LENGTH}"
+                f"{file.name}: {len(content)} characters. "
+                f"Maximum allowed for {prefix}: {max_length}"
             )
 
-        descriptions[google_language] = description
+        descriptions[google_language] = content
 
     return descriptions
+
+
+def load_all_listings():
+    full_descriptions = load_descriptions_from_dir(
+        FULL_DESCRIPTIONS_DIR,
+        "full_description",
+        MAX_FULL_DESCRIPTION_LENGTH
+    )
+
+    short_descriptions = load_descriptions_from_dir(
+        SHORT_DESCRIPTIONS_DIR,
+        "short_description",
+        MAX_SHORT_DESCRIPTION_LENGTH
+    )
+
+    all_languages = set(full_descriptions.keys()) | set(short_descriptions.keys())
+
+    if not all_languages:
+        raise RuntimeError(
+            f"No description files found in {FULL_DESCRIPTIONS_DIR} or {SHORT_DESCRIPTIONS_DIR}"
+        )
+
+    listings = {}
+    for lang in sorted(all_languages):
+        listings[lang] = {
+            "full": full_descriptions.get(lang),
+            "short": short_descriptions.get(lang)
+        }
+
+    return listings
 
 
 def create_service():
@@ -157,7 +186,7 @@ def create_service():
     )
 
 
-def publish_descriptions(service, descriptions):
+def publish_descriptions(service, listings_data):
     edit_id = None
 
     try:
@@ -172,22 +201,25 @@ def publish_descriptions(service, descriptions):
         print(f"Created Google Play edit: {edit_id}")
 
         # Get existing localized listings.
-        listings = service.edits().listings().list(
+        existing_listings = service.edits().listings().list(
             packageName=PACKAGE_NAME,
             editId=edit_id
         ).execute()
 
         existing_languages = {
             listing["language"]
-            for listing in listings.get("listings", [])
+            for listing in existing_listings.get("listings", [])
         }
 
         # Update existing listings or create new ones.
-        for language, description in descriptions.items():
+        for language, data in listings_data.items():
             body = {
-                "language": language,
-                "fullDescription": description
+                "language": language
             }
+            if data["full"]:
+                body["fullDescription"] = data["full"]
+            if data["short"]:
+                body["shortDescription"] = data["short"]
 
             if language in existing_languages:
                 service.edits().listings().patch(
@@ -200,9 +232,10 @@ def publish_descriptions(service, descriptions):
                 print(f"Updated description: {language}")
 
             else:
-                service.edits().listings().insert(
+                service.edits().listings().patch(
                     packageName=PACKAGE_NAME,
                     editId=edit_id,
+                    language=language,
                     body=body
                 ).execute()
 
@@ -246,22 +279,26 @@ def publish_descriptions(service, descriptions):
 
 def main():
     print(f"Package: {PACKAGE_NAME}")
-    print(f"Descriptions directory: {DESCRIPTIONS_DIR}")
+    print(f"Full descriptions directory: {FULL_DESCRIPTIONS_DIR}")
+    print(f"Short descriptions directory: {SHORT_DESCRIPTIONS_DIR}")
 
-    descriptions = load_descriptions()
+    listings_data = load_all_listings()
 
-    print(f"\nFound {len(descriptions)} descriptions:")
+    print(f"\nFound {len(listings_data)} languages to update:")
 
-    for language, description in descriptions.items():
-        print(
-            f"  {language}: {len(description)} characters"
-        )
+    for language, data in listings_data.items():
+        details = []
+        if data["full"]:
+            details.append(f"full: {len(data['full'])} chars")
+        if data["short"]:
+            details.append(f"short: {len(data['short'])} chars")
+        print(f"  {language}: {', '.join(details)}")
 
     print("\nConnecting to Google Play Developer API...")
 
     service = create_service()
 
-    publish_descriptions(service, descriptions)
+    publish_descriptions(service, listings_data)
 
 
 if __name__ == "__main__":
