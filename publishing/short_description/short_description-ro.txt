@@ -1,1 +1,1 @@
-Manager de fișiere open-source pentru Wear OS cu transfer de pe telefon pe ceas
+Manager de fișiere simplu și open-source pentru Wear OS cu transfer de fișiere de la telefon la ceas
