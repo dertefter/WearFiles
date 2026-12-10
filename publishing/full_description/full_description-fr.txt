@@ -1,0 +1,12 @@
+Gestionnaire de fichiers open source simple, conçu pour Wear OS ⌚
+
+Fonctionnalités :
+Transférer des fichiers du téléphone vers la montre ⌚➡️📱
+Afficher, ouvrir et supprimer des fichiers sur l'appareil Wear OS 📂
+Presse-papiers : couper / copier / coller des fichiers 📋
+Épingler des fichiers et des dossiers sur l'écran principal 📌
+Visionneuse d'images intégrée 🖼️
+Visionneuse PDF et texte intégrée 📄
+
+Le code source est disponible sur GitHub:
+https://github.com/dertefter/WearFiles

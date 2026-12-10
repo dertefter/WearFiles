@@ -1,0 +1,1 @@
+Einfacher Open-Source-Dateimanager für Wear OS mit Transfer vom Handy

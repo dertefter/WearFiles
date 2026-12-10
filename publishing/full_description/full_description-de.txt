@@ -1,0 +1,12 @@
+Einfacher Open-Source-Dateimanager für Wear OS ⌚
+
+Funktionen:
+- Dateien vom Smartphone auf die Uhr übertragen ⌚➡️📱
+- Dateien auf dem Wear OS-Gerät anzeigen, öffnen und löschen 📂
+- Zwischenablage: Dateien ausschneiden, kopieren und einfügen 📋
+- Dateien und Ordner auf dem Startbildschirm anheften 📌
+- Integrierter Bildbetrachter 🖼️
+- Integrierter PDF- und Textbetrachter 📄
+
+Der Quellcode ist auf GitHub verfügbar:
+https://github.com/dertefter/WearFiles
