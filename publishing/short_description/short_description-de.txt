@@ -1,1 +1,1 @@
-Simple open-source file manager for Wear OS with phone-to-watch file transfer
+Einfacher Open-Source-Dateimanager für Wear OS mit Transfer vom Handy
