@@ -8,5 +8,5 @@ Funkcje:
 - Wbudowana przeglądarka obrazów 🖼️
 - Wbudowana przeglądarka plików PDF oraz dokumentów tekstowych 📄
 
-Kod źródłowy jest dostępny w serwisie GitHub:
+Kod źródłowy jest dostępny na GitHub:
 https://github.com/dertefter/WearFiles
