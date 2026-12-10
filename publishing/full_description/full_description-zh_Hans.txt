@@ -1,0 +1,12 @@
+Simple open-source file manager designed for Wear OS ⌚
+
+Features:
+- Transfer files from phone to watch ⌚➡️📱
+- View, open, delete files on Wear OS device 📂
+- Clipboard: cut / copy / paste files 📋
+- Pin files and folders to the main screen 📌
+- Built-in image viewer 🖼️
+- Built-in PDF & Text viewer 📄
+
+Source code is available on GitHub:
+https://github.com/dertefter/WearFiles
