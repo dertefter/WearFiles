@@ -1,14 +1,14 @@
 Prosty menedżer plików typu open source zaprojektowany dla Wear OS ⌚
 
-Funkcje:
-- Przesyłanie plików z telefonu na zegarek ⌚➡️📱
-- Przeglądanie, otwieranie i usuwanie plików na urządzeniu z systemem Wear OS 📂
-- Schowek: wycinanie, kopiowanie i wklejanie plików 📋
-- Przypinanie plików i folderów do ekranu głównego 📌
-- Wbudowana przeglądarka obrazów 🖼️
-- Wbudowana przeglądarka plików PDF oraz dokumentów tekstowych 📄
-- Wbudowany odtwarzacz wideo 🎥
-- Wbudowany odtwarzacz muzyczny 🎵
+Features:
+- Transfer files from phone to watch ⌚➡️📱
+- View, open, delete files on Wear OS device 📂
+- Clipboard: cut / copy / paste files 📋
+- Pin files and folders to the main screen 📌
+- Built-in image viewer 🖼️
+- Built-in PDF & Text viewer 📄
+- Built-in video player 🎥
+- Built-in music player 🎵
 
 Kod źródłowy jest dostępny na GitHub:
 https://github.com/dertefter/WearFiles

@@ -1,14 +1,14 @@
 Файловый менеджер для Wear OS с передачей файлов со смартфона на часы
 
-Возможности приложения:
-- Передача файлов с телефона на часы ⌚➡️📱
-- Просмотр, открытие, удаление файлов на устройстве Wear OS 📂
-- Буфер обмена: вырезать / копировать / вставить файлы 📋
-- Закрепление файлов и папок на главном экране 📌
-- Встроенный просмотрщик изображений 🖼️
-- Встроенный просмотрщик текста и PDF 📄
-- Встроенный видео плеер 🎥
-- Встроенный музыкальный плеер 🎵
+Features:
+- Transfer files from phone to watch ⌚➡️📱
+- View, open, delete files on Wear OS device 📂
+- Clipboard: cut / copy / paste files 📋
+- Pin files and folders to the main screen 📌
+- Built-in image viewer 🖼️
+- Built-in PDF & Text viewer 📄
+- Built-in video player 🎥
+- Built-in music player 🎵
 
 Исходный код доступен на GitHub:
 https://github.com/dertefter/WearFiles
