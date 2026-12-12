@@ -7,6 +7,8 @@ Caracteristici:
 - Fixează fișiere și foldere pe ecranul principal 📌
 - Vizualizator de imagini integrat 🖼️
 - Vizualizator de fișiere text și PDF integrat 📄
+- Player video integrat 🎥
+- Player de muzică integrat 🎵
 
 Codul sursă este disponibil pe GitHub:
 https://github.com/dertefter/WearFiles

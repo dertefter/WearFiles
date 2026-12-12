@@ -7,6 +7,8 @@ Funktionen:
 - Dateien und Ordner auf dem Startbildschirm anheften 📌
 - Integrierter Bildbetrachter 🖼️
 - Integrierter PDF- und Textbetrachter 📄
+- Integrierter Videoplayer 🎥
+- Integrierter Musikplayer 🎵
 
 Der Quellcode ist auf GitHub verfügbar:
 https://github.com/dertefter/WearFiles

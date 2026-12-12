@@ -7,6 +7,8 @@
 将文件和文件夹固定到主屏幕 📌
 内置图片查看器 🖼️
 内置PDF和文本查看器 📄
+内置视频播放器 🎥
+内置音乐播放器 🎵
 
 源代码可在GitHub上获取：
 https://github.com/dertefter/WearFiles

@@ -7,6 +7,8 @@ Funkcje:
 - Przypinanie plików i folderów do ekranu głównego 📌
 - Wbudowana przeglądarka obrazów 🖼️
 - Wbudowana przeglądarka plików PDF oraz dokumentów tekstowych 📄
+- Wbudowany odtwarzacz wideo 🎥
+- Wbudowany odtwarzacz muzyczny 🎵
 
 Kod źródłowy jest dostępny na GitHub:
 https://github.com/dertefter/WearFiles

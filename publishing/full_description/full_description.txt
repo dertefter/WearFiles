@@ -7,6 +7,8 @@ Features:
 - Pin files and folders to the main screen 📌
 - Built-in image viewer 🖼️
 - Built-in PDF & Text viewer 📄
+- Built-in video player 🎥
+- Built-in music player 🎵
 
 Source code is available on GitHub:
 https://github.com/dertefter/WearFiles

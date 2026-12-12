@@ -7,6 +7,8 @@ Presse-papiers : couper / copier / coller des fichiers 📋
 Épingler des fichiers et des dossiers sur l'écran principal 📌
 Visionneuse d'images intégrée 🖼️
 Visionneuse PDF et texte intégrée 📄
+Lecteur vidéo intégré 🎥
+Lecteur de musique intégré 🎵
 
 Le code source est disponible sur GitHub:
 https://github.com/dertefter/WearFiles
