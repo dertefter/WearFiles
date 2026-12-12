@@ -155,9 +155,7 @@ fun File.resolveIcon(): ImageVector {
 @Preview(device = "id:wearos_small_round", showBackground = true)
 @Composable
 private fun CircleThumbPreview() {
-    WearFilesTheme(
-        seedColor = Color.Green
-    ) {
+    WearFilesTheme {
         Box(
             modifier = Modifier.fillMaxSize(),
             contentAlignment = Alignment.Center

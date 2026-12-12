@@ -92,7 +92,6 @@ dependencies {
     implementation(project(":wearable:feature:delete"))
     implementation(project(":wearable:feature:new_directory"))
     implementation(project(":wearable:feature:video"))
-    implementation(project(":wearable:feature:theming"))
     implementation(project(":wearable:feature:settings"))
     implementation(project(":wearable:feature:text_viewer"))
     implementation(project(":wearable:feature:image_viewer"))

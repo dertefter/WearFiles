@@ -16,7 +16,6 @@ import com.dertefter.wearable.pdf_viewer.PdfViewerRoute
 import com.dertefter.wearable.rename.RenameRoute
 import com.dertefter.wearable.settings.SettingsRoute
 import com.dertefter.wearable.text_viewer.TextViewerRoute
-import com.dertefter.wearable.theming.ThemingRoute
 import com.google.android.horologist.annotations.ExperimentalHorologistApi
 import com.google.android.horologist.compose.nav.SwipeDismissableNavHost
 import com.google.android.horologist.compose.nav.composable
@@ -42,10 +41,6 @@ fun NavigationGraph(
         composable<Routes.Gallery> {
             GalleryRoute()
         }
-        composable<Routes.Theming> {
-            ThemingRoute()
-        }
-
 
         composable<Routes.Music> {
             MusicRoute()

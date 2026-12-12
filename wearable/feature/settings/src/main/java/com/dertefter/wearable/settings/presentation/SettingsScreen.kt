@@ -116,17 +116,6 @@ fun SettingsScreen(
             item {
                 FileItem(
                     transformationSpec = transformationSpec,
-                    text = stringResource(R.string.theming),
-                    icon = Icons.Palette,
-                    onClick = {
-                        onEvent(Event.OnNavigateToTheming)
-                    },
-                )
-            }
-
-            item {
-                FileItem(
-                    transformationSpec = transformationSpec,
                     text = stringResource(R.string.github),
                     icon = Icons.Github,
                     onClick = {

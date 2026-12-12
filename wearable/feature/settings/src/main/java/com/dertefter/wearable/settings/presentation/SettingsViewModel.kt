@@ -5,8 +5,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.dertefter.wearable.navigation.Routes
-import com.dertefter.wearable.settings.usecase.NavigateToUseCase
 import com.dertefter.wearable.settings.usecase.OpenLinkOnPhoneUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
@@ -14,7 +12,6 @@ import javax.inject.Inject
 
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
-    private val navigateToUseCase: NavigateToUseCase,
     private val openLinkOnPhoneUseCase: OpenLinkOnPhoneUseCase
 ) : ViewModel() {
 
@@ -24,16 +21,8 @@ class SettingsViewModel @Inject constructor(
     fun onEvent(event: Event) {
         when (event) {
 
-            is Event.OnNavigateBack -> {
-
-            }
-
             Event.OnNavigateToGitRepo -> {
                 openLinkOnPhone()
-            }
-
-            Event.OnNavigateToTheming -> {
-                navigateToUseCase(routes = Routes.Theming)
             }
 
             is Event.CloseDialog -> {

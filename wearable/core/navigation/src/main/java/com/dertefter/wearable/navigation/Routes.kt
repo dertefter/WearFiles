@@ -13,9 +13,6 @@ sealed interface Routes {
     data object Settings : Routes
 
     @Serializable
-    data object Theming : Routes
-
-    @Serializable
     data object Video : Routes
 
     @Serializable
