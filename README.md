@@ -22,7 +22,7 @@ Simple open-source file manager designed for Wear OS ⌚
 - Pin files and folders to the main screen 📌
 - Built-in image viewer 🖼️
 - Built-in video player 🎥
-- Built-in music player 🎵 *(Soon)*
+- Built-in music player 🎵
 - Built-in PDF viewer 📄
 
 ### Screenshots
