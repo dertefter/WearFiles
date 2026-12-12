@@ -1,14 +1,14 @@
 Manager de fișiere simplu și open-source proiectat pentru Wear OS ⌚
 
-Caracteristici:
-- Transferă fișiere de la telefon la ceas ⌚➡️📱
-- Vizualizează, deschide și șterge fișiere pe dispozitivul Wear OS 📂
-- Clipboard: decupează / copiază / lipește fișiere 📋
-- Fixează fișiere și foldere pe ecranul principal 📌
-- Vizualizator de imagini integrat 🖼️
-- Vizualizator de fișiere text și PDF integrat 📄
-- Player video integrat 🎥
-- Player de muzică integrat 🎵
+Features:
+- Transfer files from phone to watch ⌚➡️📱
+- View, open, delete files on Wear OS device 📂
+- Clipboard: cut / copy / paste files 📋
+- Pin files and folders to the main screen 📌
+- Built-in image viewer 🖼️
+- Built-in PDF & Text viewer 📄
+- Built-in video player 🎥
+- Built-in music player 🎵
 
 Codul sursă este disponibil pe GitHub:
 https://github.com/dertefter/WearFiles

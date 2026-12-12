@@ -1,14 +1,14 @@
 Просты файлавы менеджар з адкрытым зыходным кодам, створаны для Wear OS ⌚
 
-Магчымасці:
-Перанос файлаў з тэлефона на гадзіннік ⌚➡️📱
-Прагляд, адкрыццё і выдаленне файлаў на прыладзе Wear OS 📂
-Буфер абмену: выразаць / капіяваць / уставіць файлы 📋
-Замацаванне файлаў і папак на галоўным экране 📌
-Убудаваны праглядальнік выяў 🖼️
-Убудаваны праглядальнік PDF і тэксту 📄
-Убудаваны відэаплэер 🎥
-Убудаваны музычны плэер 🎵
+Features:
+- Transfer files from phone to watch ⌚➡️📱
+- View, open, delete files on Wear OS device 📂
+- Clipboard: cut / copy / paste files 📋
+- Pin files and folders to the main screen 📌
+- Built-in image viewer 🖼️
+- Built-in PDF & Text viewer 📄
+- Built-in video player 🎥
+- Built-in music player 🎵
 
 Зыходны код даступны на GitHub:
 https://github.com/dertefter/WearFiles
