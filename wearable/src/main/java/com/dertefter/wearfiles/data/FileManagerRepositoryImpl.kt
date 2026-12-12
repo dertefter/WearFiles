@@ -1,10 +1,12 @@
 package com.dertefter.wearfiles.data
 
 import android.Manifest
+import android.content.ContentUris
 import android.content.Context
 import android.media.MediaScannerConnection
 import android.os.Build
 import android.os.Environment
+import android.provider.MediaStore
 import androidx.core.content.ContextCompat
 import com.dertefter.wearable.data.repository.FileManagerRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -18,6 +20,7 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.io.IOException
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -66,14 +69,14 @@ class FileManagerRepositoryImpl @Inject constructor(
             val newFile = File(file.parent, newName)
 
             val success = file.renameTo(newFile)
-            if (success) {
-                MediaScannerConnection.scanFile(context, arrayOf(path, newFile.absolutePath), null, null)
-                refreshTrigger.emit(Unit)
+            if (!success) {
+                throw IOException("Failed to rename file from $path to ${newFile.path}")
             }
-            success
+            MediaScannerConnection.scanFile(context, arrayOf(path, newFile.absolutePath), null, null)
+            refreshTrigger.emit(Unit)
+            true
         }
     }
-
 
     override suspend fun getParentFilePath(path: String): String? = withContext(Dispatchers.IO) {
         try {
@@ -109,14 +112,11 @@ class FileManagerRepositoryImpl @Inject constructor(
         try {
             when {
                 Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> {
-                    val readImages = ContextCompat.checkSelfPermission(
+                    return ContextCompat.checkSelfPermission(
                         context,
                         Manifest.permission.READ_MEDIA_IMAGES
                     ) == android.content.pm.PackageManager.PERMISSION_GRANTED
-
-                    return readImages
                 }
-
                 else -> {
                     return ContextCompat.checkSelfPermission(
                         context,
@@ -136,14 +136,11 @@ class FileManagerRepositoryImpl @Inject constructor(
         try {
             when {
                 Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> {
-                    val readVideos = ContextCompat.checkSelfPermission(
+                    return ContextCompat.checkSelfPermission(
                         context,
                         Manifest.permission.READ_MEDIA_VIDEO
                     ) == android.content.pm.PackageManager.PERMISSION_GRANTED
-
-                    return readVideos
                 }
-
                 else -> {
                     return ContextCompat.checkSelfPermission(
                         context,
@@ -163,14 +160,11 @@ class FileManagerRepositoryImpl @Inject constructor(
         try {
             when {
                 Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> {
-                    val readAudio = ContextCompat.checkSelfPermission(
+                    return ContextCompat.checkSelfPermission(
                         context,
                         Manifest.permission.READ_MEDIA_AUDIO
                     ) == android.content.pm.PackageManager.PERMISSION_GRANTED
-
-                    return readAudio
                 }
-
                 else -> {
                     return ContextCompat.checkSelfPermission(
                         context,
@@ -184,30 +178,32 @@ class FileManagerRepositoryImpl @Inject constructor(
     }
 
     override fun getFileByPath(path: String): File? {
-        return try{
+        return try {
             File(path)
-        }catch (_: Exception){
+        } catch (_: Exception) {
             null
         }
     }
 
     override suspend fun delete(path: String): Result<Boolean> = withContext(Dispatchers.IO) {
         runCatching {
-
             val file = File(path)
 
             if (!file.exists()) throw IllegalArgumentException("File does not exist: ${file.path}")
 
-            val success = if (file.isDirectory) {
-                file.deleteRecursively()
+            val deleted = if (file.isDirectory) {
+                file.deleteRecursively() || deleteDirectoryWithFallback(file)
             } else {
-                file.delete()
+                file.delete() || deleteViaMediaStore(file)
             }
-            if (success) {
-                MediaScannerConnection.scanFile(context, arrayOf(path), null, null)
-                refreshTrigger.emit(Unit)
+
+            if (!deleted || file.exists()) {
+                throw IOException("Failed to delete file: ${file.path}")
             }
-            success
+
+            MediaScannerConnection.scanFile(context, arrayOf(path), null, null)
+            refreshTrigger.emit(Unit)
+            true
         }
     }
 
@@ -216,15 +212,72 @@ class FileManagerRepositoryImpl @Inject constructor(
             var anyDeleted = false
             var allSucceeded = true
             for (path in paths) {
-                delete(path).onSuccess {
+                val res = delete(path)
+                if (res.isSuccess && res.getOrDefault(false)) {
                     anyDeleted = true
-                }.onFailure {
+                } else {
                     allSucceeded = false
                 }
             }
             if (anyDeleted) refreshTrigger.emit(Unit)
-            allSucceeded
+            if (!allSucceeded) {
+                throw IOException("Failed to delete one or more files")
+            }
+            true
         }
+    }
+
+    private fun deleteViaMediaStore(file: File): Boolean {
+        return try {
+            var deleted = false
+            val contentResolver = context.contentResolver
+
+            val filesUri = MediaStore.Files.getContentUri("external")
+            val selection = "${MediaStore.Files.FileColumns.DATA} = ?"
+            val selectionArgs = arrayOf(file.absolutePath)
+
+            val count = contentResolver.delete(filesUri, selection, selectionArgs)
+            if (count > 0) {
+                deleted = true
+            }
+
+            if (!deleted && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                val downloadsUri = MediaStore.Downloads.EXTERNAL_CONTENT_URI
+                val downloadsCount = contentResolver.delete(downloadsUri, selection, selectionArgs)
+                if (downloadsCount > 0) {
+                    deleted = true
+                }
+            }
+
+            if (!deleted) {
+                val projection = arrayOf(MediaStore.Files.FileColumns._ID)
+                contentResolver.query(filesUri, projection, selection, selectionArgs, null)?.use { cursor ->
+                    if (cursor.moveToFirst()) {
+                        val id = cursor.getLong(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns._ID))
+                        val itemUri = ContentUris.withAppendedId(filesUri, id)
+                        val c = contentResolver.delete(itemUri, null, null)
+                        if (c > 0) deleted = true
+                    }
+                }
+            }
+            deleted
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    private fun deleteDirectoryWithFallback(dir: File): Boolean {
+        val children = dir.listFiles() ?: return dir.delete()
+        for (child in children) {
+            if (child.isDirectory) {
+                deleteDirectoryWithFallback(child)
+            } else {
+                if (!child.delete()) {
+                    deleteViaMediaStore(child)
+                }
+            }
+        }
+        return dir.delete()
     }
 
     override suspend fun createDirectory(path: String, name: String): Result<Boolean> = withContext(Dispatchers.IO) {
@@ -234,8 +287,11 @@ class FileManagerRepositoryImpl @Inject constructor(
             if (newDir.exists()) throw IllegalStateException("Directory already exists: ${newDir.path}")
 
             val success = newDir.mkdirs()
-            if (success) refreshTrigger.emit(Unit)
-            success
+            if (!success) {
+                throw IOException("Failed to create directory: ${newDir.path}")
+            }
+            refreshTrigger.emit(Unit)
+            true
         }
     }
 
@@ -243,12 +299,15 @@ class FileManagerRepositoryImpl @Inject constructor(
         return Environment.getExternalStorageDirectory().absolutePath
     }
 
-
-
-
     override fun canNavigateUpFrom(path: String): Boolean {
         val homePath = getBasePath()
         return path.startsWith(homePath) && path != homePath
+    }
+
+    private fun isReceivedFolder(file: File): Boolean {
+        val downloadsPath = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS).absolutePath
+        val receivedPath = File(downloadsPath, "Received").absolutePath
+        return file.absolutePath == receivedPath || file.absolutePath.startsWith(receivedPath + File.separator)
     }
 
     override suspend fun canBeRenamed(path: String): Boolean = withContext(Dispatchers.IO) {
@@ -257,11 +316,15 @@ class FileManagerRepositoryImpl @Inject constructor(
 
             if (!file.exists()) return@withContext false
 
+            if (isReceivedFolder(file)) return@withContext true
+
             val parent = file.parentFile ?: return@withContext false
 
-            if (!parent.canWrite()) return@withContext false
+            if (parent.canWrite()) return@withContext true
 
-            true
+            if (hasFileAccess()) return@withContext true
+
+            file.canWrite()
         } catch (_: Exception) {
             false
         }
@@ -277,10 +340,14 @@ class FileManagerRepositoryImpl @Inject constructor(
 
             if (!file.exists()) return@withContext false
 
-            val parent = file.parentFile ?: return@withContext false
-            if (!parent.canWrite()) return@withContext false
+            if (isReceivedFolder(file)) return@withContext true
 
-            true
+            val parent = file.parentFile ?: return@withContext false
+            if (parent.canWrite()) return@withContext true
+
+            if (hasFileAccess()) return@withContext true
+
+            file.canWrite()
         } catch (_: Exception) {
             false
         }
@@ -294,11 +361,17 @@ class FileManagerRepositoryImpl @Inject constructor(
         try {
             val dir = File(path)
 
-            if (!dir.exists()) return@withContext false
-            if (!dir.isDirectory) return@withContext false
-            if (!dir.canWrite()) return@withContext false
+            if (!dir.exists() || !dir.isDirectory) return@withContext false
 
-            true
+            val downloadsPath = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS).absolutePath
+            val receivedPath = File(downloadsPath, "Received").absolutePath
+            if (dir.absolutePath == downloadsPath || dir.absolutePath == receivedPath || dir.absolutePath.startsWith(receivedPath + File.separator)) {
+                return@withContext true
+            }
+
+            if (dir.canWrite()) return@withContext true
+
+            hasFileAccess()
         } catch (_: Exception) {
             false
         }
@@ -312,6 +385,4 @@ class FileManagerRepositoryImpl @Inject constructor(
             false
         }
     }
-
-
 }
