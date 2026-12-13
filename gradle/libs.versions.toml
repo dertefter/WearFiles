@@ -14,7 +14,7 @@ ossLicensesPlugin = "0.13.0"
 droibitOssLicenses = "0.10.0"
 
 # Compose
-composeBom = "2026.11.01"
+composeBom = "2026.12.00"
 activityCompose = "1.13.0"
 kotlinxCoroutinesAndroid = "1.11.0"
 kotlinxCoroutinesCore = "1.11.0"
@@ -28,18 +28,18 @@ wearComposeNavigation = "1.7.2"
 wearRemoteInteractions = "1.2.0"
 
 # Hilt
-hilt = "2.60.1"
+hilt = "2.61"
 hiltNavigationCompose = "1.4.0"
 
 # Horologist
 horologist = "0.7.15"
 
 # Media3
-media3 = "1.10.1"
+media3 = "1.11.1"
 
 # Other
 kotlinxSerializationJson = "1.13.0"
-zoomable = "2.16.0"
+zoomable = "2.17.0"
 material3 = "1.5.0"
 coreKtx = "1.19.1"
 lifecycleRuntimeKtx = "2.11.1"
