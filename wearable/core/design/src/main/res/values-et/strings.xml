@@ -4,7 +4,7 @@
     <string name="photo">Fotod</string>
     <string name="music">Muusika</string>
     <string name="docs">Dokumendid</string>
-    <string name="files">Failihaldur</string>
+    <string name="files">Failid</string>
     <string name="settings">Sätted</string>
     <string name="storage">Seadme mälu</string>
     <string name="pinned">Kinnitatud</string>
@@ -31,7 +31,7 @@
     <string name="videos_title">Videod</string>
     <!-- file_list -->
     <string name="storage_name">Seadme mälu</string>
-    <string name="file_list_error">Viga</string>
+    <string name="file_list_error">Tekkis viga</string>
     <string name="select_all">Vali kõik</string>
     <string name="deselect_all">Tühista valik</string>
     <!-- menu -->
@@ -53,17 +53,17 @@
     <string name="rename_title">Nimeta ümber</string>
     <string name="rename_name">Nimi</string>
     <!-- new_directory -->
-    <string name="new_dir_failed">Ebaõnnestus</string>
+    <string name="new_dir_failed">Kausta lisamine ei õnnestunud</string>
     <string name="new_dir_name">Kausta nimi</string>
     <!-- onboarding -->
     <string name="permission_required">Vajalik on ligipääs failidele</string>
     <string name="grant_permission">Anna luba</string>
-    <string name="having_trouble">Kas ei toimi?</string>
+    <string name="having_trouble">Kas midagi ei toimi?</string>
     <string name="permission_alert">Wear OS-i piirangute tõttu ei saa rakendus anda luba failidele juurdepääsuks. Seda tuleb teha käsitsi:</string>
     <string name="pt1">Ühenda nutikell arvutiga ADB kaudu</string>
     <string name="pt2">Käivita järgmine käsk:</string>
     <string name="pt3">Käivita rakendus uuesti</string>
-    <string name="info">Vaata juhendit telefonis</string>
+    <string name="info">Vaata juhendit oma telefonis</string>
     <string name="send_success">Kontrolli oma telefoni</string>
     <string name="send_failed">Juhendite edastamine telefoni ei õnnestunud</string>
     <string name="success">Õnnestus</string>
@@ -74,7 +74,7 @@
     <string name="title">Sätted</string>
     <string name="about">Teave</string>
     <string name="theming">Teema</string>
-    <string name="licences">Avatud lähtekoodiga litsentsid</string>
+    <string name="licences">Avatud lähtekoodiga tarkvara litsentsid</string>
     <string name="sys_settings">Süsteemi sätted</string>
     <string name="send_git_failed">Telefoni edastamine ei õnnestunud</string>
     <!-- theming -->
@@ -87,7 +87,7 @@
     <string name="pdf_viewer_loading">Laadimine…</string>
     <string name="pdf_viewer_error_with_message">Viga: %1$s</string>
     <string name="pdf_viewer_invalid_pdf">Vigane PDF-fail</string>
-    <string name="pdf_viewer_could_not_open_file_descriptor">Failideskriptori avamine ei õnnestunud</string>
+    <string name="pdf_viewer_could_not_open_file_descriptor">Faili avamine ei õnnestunud</string>
     <!-- app module -->
     <string name="launch_text_viewer">Ava tekstifail</string>
     <string name="launch_image_viewer">Ava pilt</string>
