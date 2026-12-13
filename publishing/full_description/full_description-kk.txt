@@ -1,14 +1,14 @@
-Simple open-source file manager designed for Wear OS ⌚
+Wear OS-ке арналған, ашық бастапқы кодты қарапайым файл менеджері ⌚
 
-Features:
-- Transfer files from phone to watch ⌚➡️📱
-- View, open, delete files on Wear OS device 📂
-- Clipboard: cut / copy / paste files 📋
-- Pin files and folders to the main screen 📌
-- Built-in image viewer 🖼️
-- Built-in PDF & Text viewer 📄
-- Built-in video player 🎥
-- Built-in music player 🎵
+Мүмкіндіктер:
+- Файлдарды телефоннан сағатқа тасымалдау ⌚➡️📱
+- Wear OS құрылғысында файлдарды қарау, ашу және жою 📂
+- Алмасу буфері: файлдарды қиып алу / көшіру / кірістіру 📋
+- Файлдар мен қалталарды басты экранға бекіту 📌
+- Кірістірілген сурет қарау құралы 🖼️
+- Кірістірілген PDF және мәтін қарау құралы 📄
+- Кірістірілген бейне ойнатқыш 🎥
+- Кірістірілген музыка ойнатқыш 🎵
 
-Source code is available on GitHub:
+Бастапқы код GitHub-та қолжетімді:
 https://github.com/dertefter/WearFiles
