@@ -1,1 +1,1 @@
-Simple open-source file manager for Wear OS with phone-to-watch file transfer
+Lihtne avatud lähtekoodiga failihaldur Wear OS-ile, mis oskab faile edastada
