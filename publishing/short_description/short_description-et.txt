@@ -1,0 +1,1 @@
+Lihtne avatud lähtekoodiga failihaldur Wear OS-ile, mis oskab faile edastada
