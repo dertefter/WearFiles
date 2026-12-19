@@ -1,0 +1,14 @@
+Wear OS-i jaoks mõeldud lihtne avatud lähtekoodiga failihaldur ⌚
+
+Funktsionaalsused:
+- Failiedastus telefonist nutikella ⌚➡️📱
+- Failide vaatamine, avamine ja kustutamine Wear OS-i põhises seadmes 📂
+- Lõikelaud: failide kopeerimine, lõikamine ja asetamine 📋
+- Failide ja kaustade esiletõstmine avaekraanil 📌
+- Rakendusesisene piltide kuvaja 🖼️
+- Rakendusesisene PDF- ja tekstifailide kuvaja 📄
+- Rakendusesisene videopleier 🎥
+- Rakendusesisene muusikapleier 🎵
+
+Lähtekood on saadaval GitHubis:
+https://github.com/dertefter/WearFiles
