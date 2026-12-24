@@ -2,8 +2,9 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 kotlin {
     compilerOptions {
-        jvmTarget.set(JvmTarget.JVM_17)
+        jvmTarget.set(JvmTarget.JVM_21)
     }
+    jvmToolchain(21)
 }
 
 plugins {
@@ -19,6 +20,7 @@ plugins {
 android {
     namespace = "com.dertefter.wearfiles"
     compileSdk { version = release(37) { minorApiLevel = 2 } }
+    ndkVersion = "27.2.12479018"
 
     defaultConfig {
         applicationId = "com.dertefter.wearfiles"
@@ -67,8 +69,8 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
     }
     buildFeatures {
         compose = true

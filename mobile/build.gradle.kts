@@ -1,12 +1,22 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.oss.licenses)
 }
 
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_21)
+    }
+    jvmToolchain(21)
+}
+
 android {
     namespace = "com.dertefter.wearfiles"
     compileSdk { version = release(37) { minorApiLevel = 2 } }
+    ndkVersion = "27.2.12479018"
 
     defaultConfig {
         applicationId = "com.dertefter.wearfiles"
