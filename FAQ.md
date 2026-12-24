@@ -4,9 +4,6 @@
 
 Here is a list of popular questions and answers to them.
 
-### I found a bug / want to suggest an idea.
-You can open an issue, and we also have a [Telegram chat](https://t.me/wearfiles_app).
-
 ### Transferring files from smartphone to watch
 
 > [!WARNING]
